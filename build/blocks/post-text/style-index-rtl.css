@@ -1,0 +1,1 @@
+:where(.flaghoist-log-entry){border-block-end:1px solid color-mix(in srgb,currentcolor 15%,transparent);margin-block:0 var(--wp--preset--spacing--40,2rem);padding-block-end:var(--wp--preset--spacing--40,2rem)}:where(.flaghoist-log-post-text){overflow-wrap:anywhere}:where(.flaghoist-log-post-text p){margin:0 0 1em}

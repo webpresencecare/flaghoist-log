@@ -1,0 +1,16 @@
+:where(.flaghoist-log-thread-label) {
+	margin: 0.5em 0;
+	font-size: 0.875em;
+	font-weight: 600;
+}
+
+:where(.flaghoist-log-thread-list) {
+	margin: 1em 0 0;
+	padding: 0 0 0 1em;
+	list-style: none;
+	border-inline-start: 2px solid color-mix(in srgb, currentcolor 25%, transparent);
+}
+
+:where(.flaghoist-log-thread-item) {
+	margin-block-end: 1.5em;
+}

@@ -1,0 +1,20 @@
+@use "../shared/entry";
+@use "../shared/meta-line";
+@use "../shared/network";
+
+/* A post-meta-line block saved without inner blocks: the one-line form. */
+:where(.flaghoist-log-meta-line-legacy) {
+	display: block;
+}
+
+:where(p.flaghoist-log-meta-line .flaghoist-log-permalink) {
+	margin-inline-start: 0.5em;
+}
+
+/*
+ * A narrow gap around the middle dots: the theme's general block gap (often
+ * 1rem or more) must not apply here.
+ */
+.flaghoist-log-meta-line.is-layout-flex {
+	column-gap: 0.3em;
+}

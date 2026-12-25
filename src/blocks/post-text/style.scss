@@ -1,0 +1,9 @@
+@use "../shared/entry";
+
+:where(.flaghoist-log-post-text) {
+	overflow-wrap: anywhere;
+}
+
+:where(.flaghoist-log-post-text p) {
+	margin: 0 0 1em;
+}

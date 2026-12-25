@@ -1,0 +1,1 @@
+:where(.flaghoist-log-media){display:grid;gap:.5em;margin-block:1em}:where(.flaghoist-log-media-count-2,.flaghoist-log-media-count-3,.flaghoist-log-media-count-4){grid-template-columns:repeat(2,minmax(0,1fr))}:where(.flaghoist-log-media .wp-block-image){margin:0}:where(.flaghoist-log-media img){display:block;height:auto;width:100%}

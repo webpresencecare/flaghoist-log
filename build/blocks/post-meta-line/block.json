@@ -1,0 +1,59 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "flaghoist-log/post-meta-line",
+  "version": "0.1.0",
+  "title": "Timeline: posted on",
+  "category": "theme",
+  "description": "\"Posted on {network}\", the date (linked to the original post) and the project.",
+  "keywords": [
+    "date",
+    "network",
+    "meta",
+    "timeline"
+  ],
+  "textdomain": "flaghoist-log",
+  "usesContext": [
+    "postId",
+    "postType"
+  ],
+  "supports": {
+    "html": false,
+    "color": {
+      "text": true,
+      "background": true,
+      "link": true,
+      "__experimentalDefaultControls": {
+        "text": true
+      }
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true,
+      "textAlign": true,
+      "__experimentalFontFamily": true,
+      "__experimentalFontWeight": true,
+      "__experimentalFontStyle": true,
+      "__experimentalTextTransform": true,
+      "__experimentalLetterSpacing": true,
+      "__experimentalDefaultControls": {
+        "fontSize": true
+      }
+    },
+    "spacing": {
+      "margin": true,
+      "padding": true
+    },
+    "layout": {
+      "default": {
+        "type": "flex",
+        "flexWrap": "wrap"
+      },
+      "allowSwitching": false,
+      "allowInheriting": false
+    }
+  },
+  "editorScript": "file:./index.js",
+  "style": "file:./style-index.css",
+  "render": "file:./render.php"
+}

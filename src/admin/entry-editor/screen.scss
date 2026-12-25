@@ -1,0 +1,20 @@
+/**
+ * The entry's sidebar panels; the controls keep WordPress's own look.
+ */
+@use "../common";
+
+.flaghoist-log-panel {
+
+	.components-base-control,
+	.flaghoist-log-picture,
+	.flaghoist-log-pictures,
+	.flaghoist-log-counts {
+		margin-block-end: 1rem;
+	}
+}
+
+.flaghoist-log-counts {
+	margin-inline: 0;
+	padding: 0;
+	border: 0;
+}

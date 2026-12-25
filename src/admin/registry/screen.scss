@@ -1,0 +1,37 @@
+/**
+ * Networks and accounts: DataViews lists on cards, forms in dialogs;
+ * the controls keep WordPress's own look.
+ */
+
+// DataViews styles, inlined from the package (DataViews is bundled,
+// not provided by WordPress).
+@use "@wordpress/dataviews/build-style/style";
+@use "../common";
+
+.flaghoist-log-registry {
+	max-width: 1200px;
+	margin-block-start: 1rem;
+
+	.flaghoist-log-tabs .components-tab-panel__tab-content {
+		margin-block-start: 1rem;
+	}
+
+	.flaghoist-log-icon {
+		display: block;
+		width: 24px;
+		height: 24px;
+		object-fit: contain;
+	}
+}
+
+.flaghoist-log-secret {
+	margin-block-end: 1rem;
+}
+
+// The bundled DataViews draws small on and off marks inside its switches, which
+// WordPress 7.2's own stylesheet does not style. Hidden here; this rule can go
+// once WordPress styles the marks.
+.flaghoist-log-registry svg.components-form-toggle__label,
+.flaghoist-log-modal svg.components-form-toggle__label {
+	display: none;
+}

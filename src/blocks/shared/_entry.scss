@@ -1,0 +1,14 @@
+/*
+ * Shared by the wall's block styles. Every rule is wrapped in :where() (zero
+ * specificity), so a block's own design settings (colour, typography, spacing,
+ * border) and the theme always win. Colours come from the theme: only
+ * currentColor mixes are used. A rule shared by several blocks is in each of
+ * their styles; identical zero-specificity rules do not conflict.
+ */
+
+/* An entry of the feed pattern and templates (a Group with this class). */
+:where(.flaghoist-log-entry) {
+	margin-block: 0 var(--wp--preset--spacing--40, 2rem);
+	padding-block-end: var(--wp--preset--spacing--40, 2rem);
+	border-block-end: 1px solid color-mix(in srgb, currentcolor 15%, transparent);
+}

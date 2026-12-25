@@ -1,0 +1,66 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "flaghoist-log/entry-date",
+  "version": "0.1.0",
+  "title": "Timeline: date",
+  "category": "theme",
+  "description": "The date of a timeline post, linked to the post on its platform or to the entry's own page.",
+  "keywords": [
+    "date",
+    "time",
+    "timeline"
+  ],
+  "textdomain": "flaghoist-log",
+  "attributes": {
+    "linkTo": {
+      "type": "string",
+      "enum": [
+        "platform",
+        "entry",
+        "none"
+      ],
+      "default": "platform"
+    },
+    "format": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "usesContext": [
+    "postId",
+    "postType"
+  ],
+  "supports": {
+    "html": false,
+    "color": {
+      "text": true,
+      "background": true,
+      "link": true,
+      "__experimentalDefaultControls": {
+        "text": true
+      }
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true,
+      "textAlign": true,
+      "__experimentalFontFamily": true,
+      "__experimentalFontWeight": true,
+      "__experimentalFontStyle": true,
+      "__experimentalTextTransform": true,
+      "__experimentalLetterSpacing": true,
+      "__experimentalDefaultControls": {
+        "fontSize": true
+      }
+    },
+    "spacing": {
+      "margin": true,
+      "padding": true
+    }
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css",
+  "render": "file:./render.php"
+}

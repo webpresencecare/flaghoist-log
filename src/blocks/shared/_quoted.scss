@@ -1,0 +1,36 @@
+/*
+ * The copy of the post that was quoted, reposted or answered: set apart by one
+ * quiet rule.
+ */
+:where(.flaghoist-log-quoted) {
+	margin: 0 0 1em;
+	padding: 0.25em 0 0.25em 1em;
+	border-inline-start: 3px solid color-mix(in srgb, currentcolor 35%, transparent);
+	font-size: 0.95em;
+	font-style: normal;
+	overflow-wrap: anywhere;
+}
+
+:where(.flaghoist-log-quoted > :first-child) {
+	margin-top: 0;
+}
+
+:where(.flaghoist-log-quoted-handle) {
+	font-style: normal;
+}
+
+:where(.flaghoist-log-quoted-media) {
+	display: grid;
+	gap: 0.5em;
+	margin-block: 0.75em;
+}
+
+:where(.flaghoist-log-quoted-media img) {
+	max-width: 100%;
+	height: auto;
+}
+
+:where(.flaghoist-log-quoted-meta) {
+	margin: 0.5em 0 0;
+	font-size: 0.875em;
+}

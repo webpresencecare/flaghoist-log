@@ -1,0 +1,82 @@
+/*
+ * One filter control. Colours and fonts are inherited (currentColor, font:
+ * inherit), so the controls follow any theme or style variation; borders and
+ * tints are one mechanism, a mix of the text colour, so they keep their
+ * contrast whatever the background.
+ */
+:where(.flaghoist-log-filter) {
+	display: flex;
+	flex: 1 1 9rem;
+	flex-direction: column;
+	gap: 0.3em;
+	min-width: 0;
+	margin: 0;
+}
+
+:where(.flaghoist-log-filter-search) {
+	flex: 2 1 14rem;
+}
+
+:where(.flaghoist-log-filter label) {
+	font-size: 0.8em;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+}
+
+:where(.flaghoist-log-filter select, .flaghoist-log-filter input[type="search"]) {
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 2.75em;
+	margin: 0;
+	padding: 0.5em 0.75em;
+
+	/* 60% of the text colour: over the 3:1 a control's edge needs. */
+	border: 1px solid color-mix(in srgb, currentcolor 60%, transparent);
+	border-radius: 0.25em;
+	background-color: transparent;
+	color: inherit;
+	font: inherit;
+	line-height: 1.3;
+}
+
+:where(.flaghoist-log-filter select:hover, .flaghoist-log-filter input[type="search"]:hover) {
+	border-color: currentcolor;
+}
+
+:where(.flaghoist-log-filter select:focus-visible, .flaghoist-log-filter input[type="search"]:focus-visible) {
+	outline: 2px solid currentcolor;
+	outline-offset: 2px;
+}
+
+/*
+ * The native arrow is replaced by one drawn with currentColor, so it matches
+ * the text.
+ */
+:where(.flaghoist-log-filter select) {
+	padding-inline-end: 2.25em;
+	background-image:
+		linear-gradient(45deg, transparent 50%, currentcolor 50%),
+		linear-gradient(135deg, currentcolor 50%, transparent 50%);
+	background-position: right 18px center, right 13px center;
+	background-repeat: no-repeat;
+
+	/* Pixels, not em: fractional sizes drew the two halves unevenly. */
+	background-size: 5px 5px;
+	appearance: none;
+	text-overflow: ellipsis;
+}
+
+:where([dir="rtl"] .flaghoist-log-filter select) {
+	background-position: left 13px center, left 18px center;
+}
+
+:where(.flaghoist-log-filter input[type="search"]) {
+	appearance: none;
+}
+
+@media (max-width: 600px) {
+
+	:where(.flaghoist-log-filter, .flaghoist-log-filter-search) {
+		flex: 1 1 100%;
+	}
+}

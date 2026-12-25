@@ -1,0 +1,15 @@
+/*
+ * Editor only: what stands in for a value when there is no entry to show (a
+ * template), and the short note of a block that has nothing for this entry
+ * (small, so a Query Loop of entries stays readable).
+ */
+:where(.flaghoist-log-placeholder) {
+	opacity: 0.62;
+}
+
+:where(.flaghoist-log-empty) {
+	margin: 0;
+	font-size: 12px;
+	font-style: italic;
+	opacity: 0.62;
+}

@@ -1,0 +1,55 @@
+/*
+ * The filter form. The submit button carries core's `wp-element-button` class:
+ * the theme's button style applies.
+ */
+@use "../shared/filter";
+
+:where(.flaghoist-log-filters) {
+	margin-block-end: var(--wp--preset--spacing--40, 2rem);
+}
+
+:where(.flaghoist-log-filters-form) {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: 0.75em 1em;
+}
+
+:where(.flaghoist-log-filters-form p) {
+	margin: 0;
+}
+
+:where(.flaghoist-log-filter-actions) {
+	display: flex;
+	flex: 0 0 auto;
+	align-items: center;
+	gap: 0.5em 1em;
+}
+
+/*
+ * Layout and tap size only: the colours, radius and hover of the button belong
+ * to the theme.
+ */
+:where(.flaghoist-log-filter-actions .wp-element-button) {
+	min-height: 2.75em;
+	padding: 0.5em 1.5em;
+	font-family: inherit;
+	font-size: inherit;
+	cursor: pointer;
+}
+
+:where(.flaghoist-log-filter-clear) {
+	font-size: 0.9em;
+}
+
+:where(.flaghoist-log-filter-clear:focus-visible) {
+	outline: 2px solid currentcolor;
+	outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+
+	:where(.flaghoist-log-filter-actions) {
+		flex: 1 1 100%;
+	}
+}

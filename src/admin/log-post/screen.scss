@@ -1,0 +1,29 @@
+/**
+ * Log a post: the steps on cards; the controls keep
+ * WordPress's own look.
+ */
+// DataViews styles (DataForm layouts), inlined from the package:
+// DataViews is bundled, not provided by WordPress.
+@use "@wordpress/dataviews/build-style/style";
+@use "../common";
+
+.flaghoist-log-log-post {
+	max-width: 48rem;
+	margin-block-start: 1rem;
+
+	.components-notice {
+		margin: 0 0 1rem;
+	}
+
+	.flaghoist-log-buttons.is-start {
+		justify-content: flex-start;
+		margin-block-end: 1rem;
+	}
+}
+
+.flaghoist-log-found {
+	flex: 0 0 auto;
+	max-width: 120px;
+	max-height: 120px;
+	object-fit: contain;
+}

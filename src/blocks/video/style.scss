@@ -1,0 +1,18 @@
+:where(.flaghoist-log-video iframe) {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 16 / 9;
+	border: 0;
+}
+
+:where(.flaghoist-log-video-link a) {
+	display: inline-flex;
+	flex-direction: column;
+	gap: 0.5em;
+}
+
+:where(.flaghoist-log-video-link img) {
+	max-width: 100%;
+	height: auto;
+}

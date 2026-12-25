@@ -1,0 +1,68 @@
+/*
+ * Link card (the entry's own, or inside a copied post): the card is the link.
+ */
+:where(.flaghoist-log-link-card) {
+	display: flex;
+	margin-block: 1em;
+	overflow: hidden;
+	border: 1px solid color-mix(in srgb, currentcolor 25%, transparent);
+	border-radius: 0.5rem;
+	color: inherit;
+	text-decoration: none;
+}
+
+:where(.flaghoist-log-link-card-image) {
+	flex: 0 0 11em;
+	max-width: 40%;
+}
+
+:where(.flaghoist-log-link-card-image img) {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+/*
+ * A long address (one unbreakable word) wraps instead of widening the page on
+ * a phone.
+ */
+:where(.flaghoist-log-link-card-body) {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25em;
+	padding: 0.75em 1em;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+:where(.flaghoist-log-link-card-description) {
+	font-size: 0.9em;
+}
+
+:where(.flaghoist-log-link-card-host) {
+	font-size: 0.8em;
+}
+
+@media (max-width: 600px) {
+
+	:where(.flaghoist-log-link-card) {
+		flex-direction: column;
+	}
+
+	:where(.flaghoist-log-link-card-image) {
+		flex-basis: auto;
+		max-width: none;
+	}
+}
+
+/*
+ * A link that is a card: not underlined, in the text colour. One class of
+ * specificity, to undo the theme's generic link style as core's own block
+ * styles do; a block's settings still win.
+ */
+.flaghoist-log-link-card,
+.flaghoist-log-link-card:hover {
+	color: inherit;
+	text-decoration: none;
+}

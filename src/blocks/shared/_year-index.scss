@@ -1,0 +1,45 @@
+/* The year index: small pills, the current year marked. */
+:where(.flaghoist-log-year-index ul) {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5em;
+	margin: 1.25em 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+:where(.flaghoist-log-year-index a) {
+	display: inline-flex;
+	align-items: baseline;
+	gap: 0.4em;
+	padding: 0.2em 0.8em;
+	border: 1px solid color-mix(in srgb, currentcolor 35%, transparent);
+	border-radius: 999px;
+	font-size: 0.9em;
+	text-decoration: none;
+}
+
+:where(.flaghoist-log-year-index a:hover) {
+	background-color: color-mix(in srgb, currentcolor 12%, transparent);
+}
+
+:where(.flaghoist-log-year-index a:focus-visible) {
+	outline: 2px solid currentcolor;
+	outline-offset: 2px;
+}
+
+:where(.flaghoist-log-year-index a[aria-current="true"]) {
+	border-color: currentcolor;
+	background-color: color-mix(in srgb, currentcolor 16%, transparent);
+	font-weight: 700;
+}
+
+:where(.flaghoist-log-year-count) {
+	font-size: 0.85em;
+	font-weight: 400;
+}
+
+/* Pills are links: not underlined (one class, as for the link card). */
+.flaghoist-log-year-index :where(a) {
+	text-decoration: none;
+}

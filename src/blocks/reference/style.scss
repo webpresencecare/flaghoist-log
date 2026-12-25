@@ -1,0 +1,21 @@
+@use "../shared/quoted";
+@use "../shared/link-card";
+
+/*
+ * "Replying to / Quoting / Reposted from": the block's own font size is the
+ * line's; the copy under a reply keeps the size it has elsewhere (0.95 of the
+ * text).
+ */
+:where(.flaghoist-log-reference-wrap) {
+	font-size: 0.875em;
+}
+
+:where(.flaghoist-log-reference) {
+	margin: 0 0 0.5em;
+	font-style: italic;
+	overflow-wrap: anywhere;
+}
+
+:where(.flaghoist-log-reference-wrap > .flaghoist-log-quoted) {
+	font-size: 1.0857em;
+}

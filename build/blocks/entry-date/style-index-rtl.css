@@ -1,0 +1,1 @@
+:where(.flaghoist-log-meta-line){font-size:.875em;margin:0 0 .5em}:where(.flaghoist-log-meta-line.is-layout-flex){align-items:baseline}:where(.flaghoist-log-meta-line.is-layout-flex>*+*):before{content:"·"/"";margin-inline-end:.3em}:where(.flaghoist-log-meta-line .wp-block-post-terms),:where(.flaghoist-log-meta-line>*){margin:0}

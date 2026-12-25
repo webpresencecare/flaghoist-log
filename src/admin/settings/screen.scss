@@ -1,0 +1,38 @@
+/**
+ * Settings: DataForms on cards, one Save button; the controls keep
+ * WordPress's own look.
+ */
+// DataViews styles (DataForm layouts), inlined from the package:
+// DataViews is bundled, not provided by WordPress.
+@use "@wordpress/dataviews/build-style/style";
+@use "../common";
+
+.flaghoist-log-settings {
+	max-width: 48rem;
+	margin-block-start: 1rem;
+
+	.flaghoist-log-buttons.is-start {
+		justify-content: flex-start;
+	}
+
+	.components-notice {
+		margin: 0 0 1rem;
+	}
+}
+
+.flaghoist-log-kinds {
+	margin: 0;
+	padding: 0;
+	border: 0;
+
+	.components-checkbox-control {
+		margin-block-end: 0.5rem;
+	}
+}
+
+// The bundled DataViews draws small on and off marks inside its switches, which
+// WordPress 7.2's own stylesheet does not style. Hidden here; this rule can go
+// once WordPress styles the marks.
+.flaghoist-log-settings svg.components-form-toggle__label {
+	display: none;
+}

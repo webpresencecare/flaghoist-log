@@ -1,0 +1,1 @@
+:where(.flaghoist-log-video iframe){aspect-ratio:16/9;border:0;display:block;height:auto;width:100%}:where(.flaghoist-log-video-link a){display:inline-flex;flex-direction:column;gap:.5em}:where(.flaghoist-log-video-link img){height:auto;max-width:100%}

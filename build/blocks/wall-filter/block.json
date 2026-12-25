@@ -1,0 +1,140 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "flaghoist-log/wall-filter",
+  "version": "0.1.0",
+  "title": "Timeline: filter",
+  "category": "theme",
+  "parent": [
+    "flaghoist-log/wall-filters"
+  ],
+  "description": "One control of the timeline's filter form: network, project, kind, language, year (and month) or search.",
+  "keywords": [
+    "filter",
+    "timeline"
+  ],
+  "textdomain": "flaghoist-log",
+  "attributes": {
+    "field": {
+      "type": "string",
+      "enum": [
+        "network",
+        "project",
+        "kind",
+        "language",
+        "year",
+        "search"
+      ],
+      "default": "network"
+    },
+    "label": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "supports": {
+    "html": false,
+    "reusable": false
+  },
+  "variations": [
+    {
+      "name": "network",
+      "title": "Network",
+      "attributes": {
+        "field": "network"
+      },
+      "isDefault": true,
+      "isActive": [
+        "field"
+      ],
+      "scope": [
+        "inserter",
+        "block",
+        "transform"
+      ]
+    },
+    {
+      "name": "project",
+      "title": "Project",
+      "attributes": {
+        "field": "project"
+      },
+      "isDefault": false,
+      "isActive": [
+        "field"
+      ],
+      "scope": [
+        "inserter",
+        "block",
+        "transform"
+      ]
+    },
+    {
+      "name": "kind",
+      "title": "Kind",
+      "attributes": {
+        "field": "kind"
+      },
+      "isDefault": false,
+      "isActive": [
+        "field"
+      ],
+      "scope": [
+        "inserter",
+        "block",
+        "transform"
+      ]
+    },
+    {
+      "name": "language",
+      "title": "Language",
+      "attributes": {
+        "field": "language"
+      },
+      "isDefault": false,
+      "isActive": [
+        "field"
+      ],
+      "scope": [
+        "inserter",
+        "block",
+        "transform"
+      ]
+    },
+    {
+      "name": "year",
+      "title": "Year",
+      "attributes": {
+        "field": "year"
+      },
+      "isDefault": false,
+      "isActive": [
+        "field"
+      ],
+      "scope": [
+        "inserter",
+        "block",
+        "transform"
+      ]
+    },
+    {
+      "name": "search",
+      "title": "Search",
+      "attributes": {
+        "field": "search"
+      },
+      "isDefault": false,
+      "isActive": [
+        "field"
+      ],
+      "scope": [
+        "inserter",
+        "block",
+        "transform"
+      ]
+    }
+  ],
+  "editorScript": "file:./index.js",
+  "style": "file:./style-index.css",
+  "render": "file:./render.php"
+}
