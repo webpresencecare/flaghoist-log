@@ -708,7 +708,7 @@ final class Admin {
 				esc_attr( $value ),
 				selected( $audience, $value, false ),
 				/* translators: 1: audience note (for example "Friends"), 2: number of entries. */
-				esc_html( sprintf( __( '%1$s (%2$s)', 'flaghoist-log' ), $value, number_format_i18n( $count ) ) )
+				esc_html( sprintf( _x( '%1$s (%2$s)', 'audience and number of entries', 'flaghoist-log' ), $value, number_format_i18n( $count ) ) )
 			);
 		}
 		echo '</select>';

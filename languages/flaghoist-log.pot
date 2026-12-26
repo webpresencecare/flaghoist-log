@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-26T09:53:09+01:00\n"
-"Project-Id-Version: Flaghoist Log - Social Archive 0.3.7\n"
+"POT-Creation-Date: 2026-12-26T13:32:13+01:00\n"
+"Project-Id-Version: Flaghoist Log - Social Archive 0.3.8\n"
 "Report-Msgid-Bugs-To: https://github.com/webpresencecare/flaghoist-log/issues\n"
 "X-Domain: flaghoist-log\n"
 "X-Generator: WP-CLI 3.1.0-alpha-909b036\n"
@@ -95,28 +95,28 @@ msgstr ""
 
 #: includes/class-admin.php:229
 #: includes/class-taxonomies.php:176
-#: build/admin/registry.js:245
-#: build/admin/registry.js:249
-#: build/admin/registry.js:253
+#: build/admin/registry.js:246
+#: build/admin/registry.js:250
+#: build/admin/registry.js:254
 msgid "Accounts"
 msgstr ""
 
 #: includes/class-admin.php:230
 #: includes/class-taxonomies.php:94
-#: build/admin/registry.js:253
+#: build/admin/registry.js:254
 msgid "Networks"
 msgstr ""
 
 #: includes/class-admin.php:231
 #: includes/class-taxonomies.php:100
-#: build/admin/registry.js:253
+#: build/admin/registry.js:254
 msgid "Projects"
 msgstr ""
 
 #: includes/class-admin.php:232
 #: includes/class-admin.php:599
 #: includes/class-taxonomies.php:112
-#: build/admin/log-post.js:243
+#: build/admin/log-post.js:244
 msgid "Hashtags"
 msgstr ""
 
@@ -163,8 +163,8 @@ msgstr ""
 #: includes/class-admin.php:597
 #: includes/class-blocks.php:1307
 #: includes/class-taxonomies.php:95
-#: build/admin/registry.js:236
-#: build/admin/registry.js:244
+#: build/admin/registry.js:237
+#: build/admin/registry.js:245
 #: build/blocks/wall-filter/index.js:1
 #: build/editor/bindings.js:1
 msgid "Network"
@@ -173,8 +173,8 @@ msgstr ""
 #: includes/class-admin.php:598
 #: includes/class-blocks.php:1309
 #: includes/class-taxonomies.php:107
-#: build/admin/entry-editor.js:5
-#: build/admin/log-post.js:243
+#: build/admin/entry-editor.js:6
+#: build/admin/log-post.js:244
 #: build/blocks/wall-filter/index.js:1
 msgid "Kind"
 msgstr ""
@@ -214,10 +214,9 @@ msgid "Unknown, to review (%s)"
 msgstr ""
 
 #. translators: 1: audience note (for example "Friends"), 2: number of entries.
-#. translators: 1: account name, 2: its handle (@name).
 #: includes/class-admin.php:711
-#: includes/class-entry-editor.php:640
 #, php-format
+msgctxt "audience and number of entries"
 msgid "%1$s (%2$s)"
 msgstr ""
 
@@ -436,8 +435,8 @@ msgstr ""
 
 #: includes/class-blocks.php:1308
 #: includes/class-taxonomies.php:101
-#: build/admin/registry.js:236
-#: build/admin/registry.js:249
+#: build/admin/registry.js:237
+#: build/admin/registry.js:250
 #: build/blocks/wall-filter/index.js:1
 #: build/editor/bindings.js:1
 msgid "Project"
@@ -445,8 +444,8 @@ msgstr ""
 
 #: includes/class-blocks.php:1310
 #: includes/class-taxonomies.php:119
-#: build/admin/entry-editor.js:5
-#: build/admin/log-post.js:243
+#: build/admin/entry-editor.js:6
+#: build/admin/log-post.js:244
 #: build/blocks/wall-filter/index.js:1
 msgid "Language"
 msgstr ""
@@ -641,11 +640,17 @@ msgid "Another entry took that platform id while this one was saved: it was not 
 msgstr ""
 
 #. translators: 1: a project or network name, 2: what belongs to it (network, account).
-#. translators: 1: content style name, 2: its description.
 #: includes/class-entry-editor.php:635
-#: build/admin/registry.js:245
-#, js-format,php-format
+#, php-format
+msgctxt "project, network and account"
 msgid "%1$s: %2$s"
+msgstr ""
+
+#. translators: 1: account name, 2: its handle (@name).
+#: includes/class-entry-editor.php:640
+#, php-format
+msgctxt "account and handle"
+msgid "%1$s (%2$s)"
 msgstr ""
 
 #. translators: %s: account name.
@@ -740,12 +745,12 @@ msgid "This post is by %1$s, but the account you picked is %2$s. Check that it i
 msgstr ""
 
 #: includes/class-log-post.php:135
-#: build/admin/log-post.js:244
+#: build/admin/log-post.js:245
 msgid "View it on the timeline"
 msgstr ""
 
 #: includes/class-log-post.php:142
-#: build/admin/log-post.js:244
+#: build/admin/log-post.js:245
 msgid "Edit it"
 msgstr ""
 
@@ -1041,7 +1046,7 @@ msgid "Log post"
 msgstr ""
 
 #: includes/class-post-type.php:105
-#: build/admin/registry.js:236
+#: build/admin/registry.js:237
 msgid "Log posts"
 msgstr ""
 
@@ -1446,8 +1451,8 @@ msgid "Log post flag"
 msgstr ""
 
 #: includes/class-taxonomies.php:177
-#: build/admin/entry-editor.js:5
-#: build/admin/registry.js:236
+#: build/admin/entry-editor.js:6
+#: build/admin/registry.js:237
 msgid "Account"
 msgstr ""
 
@@ -1472,8 +1477,8 @@ msgid "Article"
 msgstr ""
 
 #: includes/class-taxonomies.php:239
-#: build/admin/entry-editor.js:5
-#: build/admin/log-post.js:243
+#: build/admin/entry-editor.js:6
+#: build/admin/log-post.js:244
 msgid "Reaction"
 msgstr ""
 
@@ -1568,852 +1573,859 @@ msgstr ""
 msgid "This project still has %1$d account(s) and %2$d other item(s). Remove those first."
 msgstr ""
 
-#. translators: %d: Number of fields that need attention
-#: build/admin/entry-editor.js:1
-#: build/admin/log-post.js:235
-#: build/admin/registry.js:235
+#. translators: Button of a picture field that has a picture; it opens the Media Library to choose another one.
+#: build/admin/entry-editor.js:2
+#: build/admin/log-post.js:236
+#: build/admin/registry.js:236
 msgid "Replace the picture"
 msgstr ""
 
-#: build/admin/entry-editor.js:1
-#: build/admin/log-post.js:235
-#: build/admin/registry.js:235
+#: build/admin/entry-editor.js:2
+#: build/admin/log-post.js:236
+#: build/admin/registry.js:236
 msgid "Choose a picture"
 msgstr ""
 
-#: build/admin/entry-editor.js:1
-#: build/admin/log-post.js:235
-#: build/admin/registry.js:235
-msgid "Remove the picture"
-msgstr ""
-
-#. translators: %d: position of the picture.
 #: build/admin/entry-editor.js:2
 #: build/admin/log-post.js:236
-#: build/admin/log-post.js:241
-#, js-format
-msgid "Alt text of picture %d"
+#: build/admin/registry.js:236
+msgid "Remove the picture"
 msgstr ""
 
 #. translators: %d: position of the picture.
 #: build/admin/entry-editor.js:3
 #: build/admin/log-post.js:237
+#: build/admin/log-post.js:242
 #, js-format
-msgid "Move picture %d up"
+msgid "Alt text of picture %d"
 msgstr ""
 
 #. translators: %d: position of the picture.
 #: build/admin/entry-editor.js:4
 #: build/admin/log-post.js:238
 #, js-format
+msgid "Move picture %d up"
+msgstr ""
+
+#. translators: %d: position of the picture.
+#: build/admin/entry-editor.js:5
+#: build/admin/log-post.js:239
+#, js-format
 msgid "Move picture %d down"
 msgstr ""
 
 #. translators: %d: position of the picture.
-#: build/admin/entry-editor.js:5
-#: build/admin/log-post.js:239
+#: build/admin/entry-editor.js:6
+#: build/admin/log-post.js:240
 #, js-format
 msgid "Take picture %d off"
 msgstr ""
 
-#: build/admin/entry-editor.js:5
-#: build/admin/log-post.js:239
+#: build/admin/entry-editor.js:6
+#: build/admin/log-post.js:240
 msgid "Add from the Media Library"
 msgstr ""
 
-#: build/admin/entry-editor.js:5
-#: build/admin/log-post.js:239
+#: build/admin/entry-editor.js:6
+#: build/admin/log-post.js:240
 msgid "Taking a picture off here leaves it in the Media Library. Alt text is saved on the picture itself."
 msgstr ""
 
-#: build/admin/entry-editor.js:5
+#: build/admin/entry-editor.js:6
 msgid "Where it was posted"
 msgstr ""
 
-#: build/admin/entry-editor.js:5
-#: build/admin/registry.js:236
+#: build/admin/entry-editor.js:6
+#: build/admin/registry.js:237
 msgid "None"
 msgstr ""
 
-#: build/admin/entry-editor.js:5
+#: build/admin/entry-editor.js:6
 msgid "Changing it moves the entry to that account’s network and project."
 msgstr ""
 
-#: build/admin/entry-editor.js:5
-#: build/admin/log-post.js:243
+#: build/admin/entry-editor.js:6
+#: build/admin/log-post.js:244
 msgid "Given to"
 msgstr ""
 
-#: build/admin/entry-editor.js:5
-#: build/admin/log-post.js:243
+#: build/admin/entry-editor.js:6
+#: build/admin/log-post.js:244
 msgid "A post"
 msgstr ""
 
-#: build/admin/entry-editor.js:5
-#: build/admin/log-post.js:243
+#: build/admin/entry-editor.js:6
+#: build/admin/log-post.js:244
 msgid "A comment"
 msgstr ""
 
-#: build/admin/entry-editor.js:5
+#: build/admin/entry-editor.js:6
 msgid "A code such as en or fr; empty for none."
 msgstr ""
 
-#: build/admin/entry-editor.js:5
+#: build/admin/entry-editor.js:6
 msgid "Address on the platform"
 msgstr ""
 
-#: build/admin/entry-editor.js:5
+#: build/admin/entry-editor.js:6
 msgid "Where the post lives on its network: it links the entry’s date and “View on the platform”. Empty for none."
 msgstr ""
 
-#: build/admin/entry-editor.js:5
+#: build/admin/entry-editor.js:6
 msgid "The platform’s own id"
 msgstr ""
 
-#: build/admin/entry-editor.js:5
+#: build/admin/entry-editor.js:6
 msgid "How a later import recognises this post, so it is not added twice. Change it only if you know what it is: one that another entry has is refused."
 msgstr ""
 
-#: build/admin/entry-editor.js:5
+#: build/admin/entry-editor.js:6
 msgid "Previous post in the thread"
 msgstr ""
 
 #. translators: %s: title of the previous post.
-#: build/admin/entry-editor.js:6
+#: build/admin/entry-editor.js:7
 #, js-format
 msgid "Now: %s"
 msgstr ""
 
-#: build/admin/entry-editor.js:6
+#: build/admin/entry-editor.js:7
 msgid "The id of the entry this one continues; empty for none."
 msgstr ""
 
-#: build/admin/entry-editor.js:6
+#: build/admin/entry-editor.js:7
 msgid "Counts when it was saved"
 msgstr ""
 
-#: build/admin/entry-editor.js:6
+#: build/admin/entry-editor.js:7
 msgid "Likes"
 msgstr ""
 
-#: build/admin/entry-editor.js:6
+#: build/admin/entry-editor.js:7
 msgid "Reposts"
 msgstr ""
 
-#: build/admin/entry-editor.js:6
+#: build/admin/entry-editor.js:7
 msgid "Replies"
 msgstr ""
 
-#: build/admin/entry-editor.js:6
+#: build/admin/entry-editor.js:7
 msgid "For your information only: not shown on the timeline."
 msgstr ""
 
 #. translators: %s: how the entry got onto the timeline (Import, Logged by hand…).
-#: build/admin/entry-editor.js:7
+#: build/admin/entry-editor.js:8
 #, js-format
 msgid "Origin: %s"
 msgstr ""
 
-#: build/admin/entry-editor.js:7
+#: build/admin/entry-editor.js:8
 msgid "Link card and video"
 msgstr ""
 
-#: build/admin/entry-editor.js:7
+#: build/admin/entry-editor.js:8
 msgid "Link card address"
 msgstr ""
 
-#: build/admin/entry-editor.js:7
+#: build/admin/entry-editor.js:8
 msgid "The page the post shared, shown as a card. Empty removes the card."
 msgstr ""
 
-#: build/admin/entry-editor.js:7
+#: build/admin/entry-editor.js:8
 msgid "Link card title"
 msgstr ""
 
-#: build/admin/entry-editor.js:7
+#: build/admin/entry-editor.js:8
 msgid "Link card description"
 msgstr ""
 
-#: build/admin/entry-editor.js:7
+#: build/admin/entry-editor.js:8
 msgid "Link card picture"
 msgstr ""
 
-#: build/admin/entry-editor.js:7
-#: build/admin/log-post.js:242
+#: build/admin/entry-editor.js:8
+#: build/admin/log-post.js:243
 #: build/editor/bindings.js:1
 msgid "Video address"
 msgstr ""
 
-#: build/admin/entry-editor.js:7
+#: build/admin/entry-editor.js:8
 msgid "A YouTube or PeerTube address, embedded on the timeline. Empty for none."
 msgstr ""
 
-#: build/admin/entry-editor.js:7
+#: build/admin/entry-editor.js:8
 msgid "Video thumbnail address"
 msgstr ""
 
-#: build/admin/entry-editor.js:7
-#: build/admin/log-post.js:243
+#: build/admin/entry-editor.js:8
+#: build/admin/log-post.js:244
 msgid "Pictures"
 msgstr ""
 
-#: build/admin/entry-editor.js:7
+#: build/admin/entry-editor.js:8
 msgid "Pictures of the entry"
 msgstr ""
 
-#: build/admin/entry-editor.js:7
+#: build/admin/entry-editor.js:8
 msgid "The post it answers, quotes or reposts"
 msgstr ""
 
-#: build/admin/entry-editor.js:7
+#: build/admin/entry-editor.js:8
 msgid "Address of that post"
 msgstr ""
 
-#: build/admin/entry-editor.js:7
+#: build/admin/entry-editor.js:8
 msgid "For a reply, quote, repost or reaction: the other post. It makes the “Replying to / Quoting / Reposted from” line a link."
 msgstr ""
 
-#: build/admin/entry-editor.js:7
+#: build/admin/entry-editor.js:8
 msgid "Open that post"
 msgstr ""
 
-#: build/admin/entry-editor.js:7
+#: build/admin/entry-editor.js:8
 msgid "That post was deleted (or its account is private or blocks you)"
 msgstr ""
 
-#: build/admin/entry-editor.js:7
+#: build/admin/entry-editor.js:8
 msgid "With nothing known of it, the timeline then says “Reposted a deleted post” (or “Replying to / Quoting a deleted post”) instead of linking to it."
 msgstr ""
 
-#: build/admin/entry-editor.js:7
+#: build/admin/entry-editor.js:8
 msgid "Its author"
 msgstr ""
 
-#: build/admin/entry-editor.js:7
+#: build/admin/entry-editor.js:8
 msgid "Handle, without @"
 msgstr ""
 
-#: build/admin/entry-editor.js:7
-#: build/admin/registry.js:236
+#: build/admin/entry-editor.js:8
+#: build/admin/registry.js:237
 msgid "Profile address"
 msgstr ""
 
-#: build/admin/entry-editor.js:7
+#: build/admin/entry-editor.js:8
 msgid "When it was posted"
 msgstr ""
 
-#: build/admin/entry-editor.js:7
+#: build/admin/entry-editor.js:8
 msgid "In the site’s time zone; empty when unknown."
 msgstr ""
 
-#: build/admin/entry-editor.js:7
-#: build/admin/log-post.js:243
+#: build/admin/entry-editor.js:8
+#: build/admin/log-post.js:244
 msgid "Its text"
 msgstr ""
 
-#: build/admin/entry-editor.js:7
+#: build/admin/entry-editor.js:8
 msgid "The copy of the original, kept in case it is deleted. A blank line starts a paragraph. Left as it is, its links and formatting are kept."
 msgstr ""
 
-#: build/admin/entry-editor.js:7
-#: build/admin/log-post.js:243
+#: build/admin/entry-editor.js:8
+#: build/admin/log-post.js:244
 msgid "Its pictures"
 msgstr ""
 
-#: build/admin/entry-editor.js:7
+#: build/admin/entry-editor.js:8
 msgid "The link card it carried"
 msgstr ""
 
-#: build/admin/entry-editor.js:7
+#: build/admin/entry-editor.js:8
 msgid "Title of its link card"
 msgstr ""
 
-#: build/admin/entry-editor.js:7
+#: build/admin/entry-editor.js:8
 msgid "Description of its link card"
 msgstr ""
 
-#: build/admin/entry-editor.js:7
+#: build/admin/entry-editor.js:8
 msgid "Picture of its link card"
 msgstr ""
 
-#: build/admin/log-post.js:239
+#: build/admin/log-post.js:240
 msgid "Found on the post. Ticked pictures are copied into the Media Library when you save."
 msgstr ""
 
 #. translators: %d: position of the picture.
-#: build/admin/log-post.js:240
+#: build/admin/log-post.js:241
 #, js-format
 msgid "Copy picture %d"
 msgstr ""
 
-#: build/admin/log-post.js:241
+#: build/admin/log-post.js:242
 msgid "Posted from"
 msgstr ""
 
-#: build/admin/log-post.js:241
+#: build/admin/log-post.js:242
 msgid "Post address"
 msgstr ""
 
-#: build/admin/log-post.js:241
+#: build/admin/log-post.js:242
 msgid "Bluesky, Fediverse, LinkedIn and video addresses are read for you. For any other network, leave it empty and fill the form in by hand."
 msgstr ""
 
-#: build/admin/log-post.js:241
+#: build/admin/log-post.js:242
 msgid "This address is"
 msgstr ""
 
-#: build/admin/log-post.js:241
+#: build/admin/log-post.js:242
 msgid "A plain repost has no address of its own on Bluesky or most of the Fediverse: log it from the original’s address, and the original is kept as the copy."
 msgstr ""
 
-#: build/admin/log-post.js:241
+#: build/admin/log-post.js:242
 msgid "A post I wrote (or a quote or reply of mine)"
 msgstr ""
 
-#: build/admin/log-post.js:241
+#: build/admin/log-post.js:242
 msgid "The original of a post I reposted or boosted"
 msgstr ""
 
-#: build/admin/log-post.js:241
+#: build/admin/log-post.js:242
 msgid "For something you posted directly on a platform. Nothing is saved before you have checked it."
 msgstr ""
 
-#: build/admin/log-post.js:241
+#: build/admin/log-post.js:242
 msgid "Reading the post…"
 msgstr ""
 
 #. translators: %s: why the post could not be read.
-#: build/admin/log-post.js:242
+#: build/admin/log-post.js:243
 #, js-format
 msgid "%s You can still log it by hand: leave the address empty."
 msgstr ""
 
-#: build/admin/log-post.js:242
+#: build/admin/log-post.js:243
 msgid "Read the post"
 msgstr ""
 
-#: build/admin/log-post.js:242
+#: build/admin/log-post.js:243
 msgid "Fill it in by hand"
 msgstr ""
 
-#: build/admin/log-post.js:242
+#: build/admin/log-post.js:243
 msgid "Networks and accounts"
 msgstr ""
 
-#: build/admin/log-post.js:242
+#: build/admin/log-post.js:243
 msgid "Add an account first: a logged post belongs to one."
 msgstr ""
 
-#: build/admin/log-post.js:242
 #: build/admin/log-post.js:243
+#: build/admin/log-post.js:244
 msgid "Title"
 msgstr ""
 
-#: build/admin/log-post.js:242
 #: build/admin/log-post.js:243
+#: build/admin/log-post.js:244
 msgid "Description"
 msgstr ""
 
-#: build/admin/log-post.js:242
+#: build/admin/log-post.js:243
 msgid "Text"
 msgstr ""
 
-#: build/admin/log-post.js:242
+#: build/admin/log-post.js:243
 msgid "A blank line starts a new paragraph. Left as it was read, its links and mentions are kept as they were."
 msgstr ""
 
-#: build/admin/log-post.js:242
+#: build/admin/log-post.js:243
 msgid "Posted on"
 msgstr ""
 
 #. translators: %s: the site's time zone.
-#: build/admin/log-post.js:243
+#: build/admin/log-post.js:244
 #, js-format
 msgid "In the site’s time zone (%s)."
 msgstr ""
 
-#: build/admin/log-post.js:243
+#: build/admin/log-post.js:244
 msgid "Replied to, quoted or reposted"
 msgstr ""
 
-#: build/admin/log-post.js:243
+#: build/admin/log-post.js:244
 msgid "The address of the other post, for a reply, quote, repost or reaction."
 msgstr ""
 
-#: build/admin/log-post.js:243
+#: build/admin/log-post.js:244
 msgid "Link to the live post"
 msgstr ""
 
-#: build/admin/log-post.js:243
+#: build/admin/log-post.js:244
 msgid "Without #. Hashtags written in the text are found automatically."
 msgstr ""
 
-#: build/admin/log-post.js:243
+#: build/admin/log-post.js:244
 msgid "A code such as en or fr."
 msgstr ""
 
-#: build/admin/log-post.js:243
+#: build/admin/log-post.js:244
 msgid "Author name"
 msgstr ""
 
-#: build/admin/log-post.js:243
-#: build/admin/registry.js:236
+#: build/admin/log-post.js:244
+#: build/admin/registry.js:237
 msgid "Handle"
 msgstr ""
 
-#: build/admin/log-post.js:243
+#: build/admin/log-post.js:244
 msgid "Link it shared"
 msgstr ""
 
-#: build/admin/log-post.js:243
+#: build/admin/log-post.js:244
 msgid "If the original post shared a link, its card (title and picture) is kept with the copy; it is looked up when you save if it is not known yet."
 msgstr ""
 
-#: build/admin/log-post.js:243
+#: build/admin/log-post.js:244
 msgid "Address"
 msgstr ""
 
-#: build/admin/log-post.js:243
+#: build/admin/log-post.js:244
 msgid "The page the post shared. A missing title or picture is looked up when you save (from the Wayback Machine for an old link)."
 msgstr ""
 
-#: build/admin/log-post.js:243
+#: build/admin/log-post.js:244
 msgid "Picture of the link card"
 msgstr ""
 
-#: build/admin/log-post.js:243
+#: build/admin/log-post.js:244
 msgid "Pictures found on the post"
 msgstr ""
 
-#: build/admin/log-post.js:243
+#: build/admin/log-post.js:244
 msgid "Pictures from the Media Library"
 msgstr ""
 
-#: build/admin/log-post.js:243
+#: build/admin/log-post.js:244
 msgid "The post"
 msgstr ""
 
-#: build/admin/log-post.js:243
+#: build/admin/log-post.js:244
 msgid "The original post"
 msgstr ""
 
-#: build/admin/log-post.js:243
+#: build/admin/log-post.js:244
 msgid "For a quote, repost, boost, reply or reaction: who wrote the other post and what it said. A copy is kept with yours, so the timeline still shows it if the original disappears. Leave empty for an ordinary post."
 msgstr ""
 
-#: build/admin/log-post.js:243
+#: build/admin/log-post.js:244
 msgid "Link card"
 msgstr ""
 
-#: build/admin/log-post.js:243
+#: build/admin/log-post.js:244
 msgid "Link card filled in."
 msgstr ""
 
-#: build/admin/log-post.js:243
+#: build/admin/log-post.js:244
 msgid "Saving to the timeline…"
 msgstr ""
 
 #. translators: %s: the account (Project: Network: Account).
-#: build/admin/log-post.js:244
+#: build/admin/log-post.js:245
 #, js-format
 msgid "Logging a post from %s."
 msgstr ""
 
-#: build/admin/log-post.js:244
+#: build/admin/log-post.js:245
 msgid "Start over"
 msgstr ""
 
-#: build/admin/log-post.js:244
+#: build/admin/log-post.js:245
 msgid "Look up the card"
 msgstr ""
 
-#: build/admin/log-post.js:244
+#: build/admin/log-post.js:245
 msgid "Save to the timeline"
 msgstr ""
 
-#: build/admin/log-post.js:244
+#: build/admin/log-post.js:245
 msgid "The post was read: check it below, then save it to the timeline."
 msgstr ""
 
-#: build/admin/log-post.js:244
+#: build/admin/log-post.js:245
 msgid "Saved to the timeline."
 msgstr ""
 
-#: build/admin/log-post.js:244
+#: build/admin/log-post.js:245
 msgid "Log another"
 msgstr ""
 
-#: build/admin/registry.js:235
 #: build/admin/registry.js:236
+#: build/admin/registry.js:237
 msgid "Cancel"
 msgstr ""
 
-#: build/admin/registry.js:235
 #: build/admin/registry.js:236
+#: build/admin/registry.js:237
 msgid "Delete"
 msgstr ""
 
-#: build/admin/registry.js:235
+#: build/admin/registry.js:236
 msgid "Server"
 msgstr ""
 
-#: build/admin/registry.js:235
+#: build/admin/registry.js:236
 msgid "Access token"
 msgstr ""
 
-#: build/admin/registry.js:235
+#: build/admin/registry.js:236
 msgid "Identifier"
 msgstr ""
 
-#: build/admin/registry.js:235
+#: build/admin/registry.js:236
 msgid "App password"
 msgstr ""
 
-#: build/admin/registry.js:235
+#: build/admin/registry.js:236
 msgid "Only needed to read posts that need a login, for example on a server that hides posts from visitors. Most accounts need none."
 msgstr ""
 
-#: build/admin/registry.js:235
+#: build/admin/registry.js:236
 msgid "Stored encrypted in this site’s database. Saved values are never shown again, here or anywhere else. If the site’s security keys and salts change, enter them again."
 msgstr ""
 
-#: build/admin/registry.js:235
+#: build/admin/registry.js:236
 msgid "Saved. Leave empty to keep it, or type a new value to replace it."
 msgstr ""
 
-#: build/admin/registry.js:235
+#: build/admin/registry.js:236
 msgid "Not saved."
 msgstr ""
 
 #. translators: %s: a connection field (Server, Access token).
-#: build/admin/registry.js:236
+#: build/admin/registry.js:237
 #, js-format
 msgid "Forget the saved %s"
 msgstr ""
 
-#: build/admin/registry.js:236
+#: build/admin/registry.js:237
 msgid "Forget all"
 msgstr ""
 
-#: build/admin/registry.js:236
+#: build/admin/registry.js:237
 msgid "Save connection details"
 msgstr ""
 
-#: build/admin/registry.js:236
+#: build/admin/registry.js:237
 msgid "e.g. Mastodon, main profile"
 msgstr ""
 
-#: build/admin/registry.js:236
+#: build/admin/registry.js:237
 msgid "Your own handle on this account, without the leading @ (name@server.example on the Fediverse). It builds profile links and tells your own posts from other people’s."
 msgstr ""
 
-#: build/admin/registry.js:236
+#: build/admin/registry.js:237
 msgid "Optional: where your profile is, for the timeline’s “Posted on … as @you” line. Built from the handle when empty, but servers differ, so type it when that is not right."
 msgstr ""
 
-#: build/admin/registry.js:236
+#: build/admin/registry.js:237
 msgid "Retired"
 msgstr ""
 
-#: build/admin/registry.js:236
+#: build/admin/registry.js:237
 msgid "No longer used: it keeps its log posts, and is offered last when logging a post."
 msgstr ""
 
-#: build/admin/registry.js:236
+#: build/admin/registry.js:237
 msgid "In use"
 msgstr ""
 
-#: build/admin/registry.js:236
-#: build/admin/registry.js:238
+#: build/admin/registry.js:237
+#: build/admin/registry.js:239
 msgid "Connection details"
 msgstr ""
 
-#: build/admin/registry.js:236
+#: build/admin/registry.js:237
 msgid "Saved"
 msgstr ""
 
-#: build/admin/registry.js:236
+#: build/admin/registry.js:237
 msgid "Edit account"
 msgstr ""
 
-#: build/admin/registry.js:236
-#: build/admin/registry.js:253
+#: build/admin/registry.js:237
+#: build/admin/registry.js:254
 msgid "Add account"
 msgstr ""
 
-#: build/admin/registry.js:236
+#: build/admin/registry.js:237
 msgid "Save account"
 msgstr ""
 
 #. translators: %s: account name.
-#: build/admin/registry.js:237
+#: build/admin/registry.js:238
 #, js-format
 msgid "Account “%s” saved."
 msgstr ""
 
 #. translators: %s: account name.
-#: build/admin/registry.js:238
+#: build/admin/registry.js:239
 #, js-format
 msgid "Account “%s” added."
 msgstr ""
 
-#: build/admin/registry.js:238
-#: build/admin/registry.js:247
-#: build/admin/registry.js:251
+#: build/admin/registry.js:239
+#: build/admin/registry.js:248
+#: build/admin/registry.js:252
 msgid "Edit"
 msgstr ""
 
 #. translators: %s: account name.
-#: build/admin/registry.js:239
+#: build/admin/registry.js:240
 #, js-format
 msgid "Connection details of “%s” forgotten."
 msgstr ""
 
 #. translators: %s: account name.
-#: build/admin/registry.js:240
+#: build/admin/registry.js:241
 #, js-format
 msgid "Connection details of “%s” saved."
 msgstr ""
 
-#: build/admin/registry.js:240
+#: build/admin/registry.js:241
 msgid "Retire"
 msgstr ""
 
-#: build/admin/registry.js:240
+#: build/admin/registry.js:241
 msgid "Bring back"
 msgstr ""
 
-#: build/admin/registry.js:240
-msgid "Delete account"
-msgstr ""
-
-#. translators: %s: account name.
 #: build/admin/registry.js:241
-#, js-format
-msgid "Delete the account “%s” and its connection details? An account that still has log posts cannot be deleted: retire it instead."
+msgid "Delete account"
 msgstr ""
 
 #. translators: %s: account name.
 #: build/admin/registry.js:242
 #, js-format
-msgid "Account “%s” deleted."
+msgid "Delete the account “%s” and its connection details? An account that still has log posts cannot be deleted: retire it instead."
 msgstr ""
 
 #. translators: %s: account name.
 #: build/admin/registry.js:243
 #, js-format
-msgid "Account “%s” retired."
+msgid "Account “%s” deleted."
 msgstr ""
 
 #. translators: %s: account name.
 #: build/admin/registry.js:244
 #, js-format
+msgid "Account “%s” retired."
+msgstr ""
+
+#. translators: %s: account name.
+#: build/admin/registry.js:245
+#, js-format
 msgid "Account “%s” is in use again."
 msgstr ""
 
-#: build/admin/registry.js:244
+#: build/admin/registry.js:245
 msgid "e.g. Fediverse"
 msgstr ""
 
-#: build/admin/registry.js:244
+#: build/admin/registry.js:245
 msgid "Its name on the timeline."
 msgstr ""
 
-#: build/admin/registry.js:244
+#: build/admin/registry.js:245
 msgid "Key"
 msgstr ""
 
-#: build/admin/registry.js:244
+#: build/admin/registry.js:245
 msgid "A short unique word: lowercase letters, digits, dashes and underscores. It is also the network’s archive address (/network/fediverse/): changing it moves that address."
 msgstr ""
 
-#: build/admin/registry.js:244
+#: build/admin/registry.js:245
 msgid "Protocol"
 msgstr ""
 
-#: build/admin/registry.js:244
+#: build/admin/registry.js:245
 msgid "How a post is read from its address: a Fediverse server with the Mastodon-compatible API (Mastodon, Friendica, Akkoma, GoToSocial…), the AT Protocol (Bluesky and compatible providers), LinkedIn… One network per protocol is usually enough, even with accounts on several servers."
 msgstr ""
 
-#: build/admin/registry.js:244
+#: build/admin/registry.js:245
 msgid "Handle style"
 msgstr ""
 
-#: build/admin/registry.js:244
+#: build/admin/registry.js:245
 msgid "Profile address pattern"
 msgstr ""
 
-#: build/admin/registry.js:244
+#: build/admin/registry.js:245
 msgid "For the simple handle style: {handle} is replaced with the account’s handle."
 msgstr ""
 
-#: build/admin/registry.js:244
+#: build/admin/registry.js:245
 msgid "Example handle"
 msgstr ""
 
-#: build/admin/registry.js:244
+#: build/admin/registry.js:245
 msgid "name"
 msgstr ""
 
-#: build/admin/registry.js:244
+#: build/admin/registry.js:245
 msgid "Content style"
 msgstr ""
 
-#: build/admin/registry.js:245
+#. translators: 1: content style name, 2: its description.
+#: build/admin/registry.js:246
+#, js-format
+msgctxt "content style and description"
+msgid "%1$s: %2$s"
+msgstr ""
+
+#: build/admin/registry.js:246
 msgid "Icon keyword"
 msgstr ""
 
-#: build/admin/registry.js:245
+#: build/admin/registry.js:246
 msgid "A plain word for themes and code that style a network; the picture below is what the timeline shows."
 msgstr ""
 
-#: build/admin/registry.js:245
+#: build/admin/registry.js:246
 msgid "Icon picture"
 msgstr ""
 
-#: build/admin/registry.js:245
+#: build/admin/registry.js:246
 msgid "Shown before the network’s name in each timeline post: a small square picture, such as the network’s logo."
 msgstr ""
 
-#: build/admin/registry.js:245
+#: build/admin/registry.js:246
 msgid "Edit network"
 msgstr ""
 
-#: build/admin/registry.js:245
-#: build/admin/registry.js:253
+#: build/admin/registry.js:246
+#: build/admin/registry.js:254
 msgid "Add network"
 msgstr ""
 
-#: build/admin/registry.js:245
+#: build/admin/registry.js:246
 msgid "Save network"
 msgstr ""
 
 #. translators: %s: network name.
-#: build/admin/registry.js:246
+#: build/admin/registry.js:247
 #, js-format
 msgid "Network “%s” saved."
 msgstr ""
 
 #. translators: %s: network name.
-#: build/admin/registry.js:247
+#: build/admin/registry.js:248
 #, js-format
 msgid "Network “%s” added."
 msgstr ""
 
-#: build/admin/registry.js:247
+#: build/admin/registry.js:248
 msgid "Delete network"
 msgstr ""
 
 #. translators: %s: network name.
-#: build/admin/registry.js:248
+#: build/admin/registry.js:249
 #, js-format
 msgid "Delete the network “%s”? A network that still has accounts cannot be deleted."
 msgstr ""
 
 #. translators: %s: network name.
-#: build/admin/registry.js:249
+#: build/admin/registry.js:250
 #, js-format
 msgid "Network “%s” deleted."
 msgstr ""
 
-#: build/admin/registry.js:249
+#: build/admin/registry.js:250
 msgid "e.g. My company"
 msgstr ""
 
-#: build/admin/registry.js:249
+#: build/admin/registry.js:250
 msgid "Address word"
 msgstr ""
 
-#: build/admin/registry.js:249
+#: build/admin/registry.js:250
 msgid "The project archive’s address (/project/my-company/). Made from the name when empty."
 msgstr ""
 
-#: build/admin/registry.js:249
+#: build/admin/registry.js:250
 msgid "Colour"
 msgstr ""
 
-#: build/admin/registry.js:249
+#: build/admin/registry.js:250
 msgid "Optional, as #rrggbb: tells projects apart."
 msgstr ""
 
-#: build/admin/registry.js:249
+#: build/admin/registry.js:250
 msgid "Edit project"
 msgstr ""
 
-#: build/admin/registry.js:249
-#: build/admin/registry.js:253
+#: build/admin/registry.js:250
+#: build/admin/registry.js:254
 msgid "Add project"
 msgstr ""
 
-#: build/admin/registry.js:249
+#: build/admin/registry.js:250
 msgid "Save project"
 msgstr ""
 
 #. translators: %s: project name.
-#: build/admin/registry.js:250
+#: build/admin/registry.js:251
 #, js-format
 msgid "Project “%s” saved."
 msgstr ""
 
 #. translators: %s: project name.
-#: build/admin/registry.js:251
+#: build/admin/registry.js:252
 #, js-format
 msgid "Project “%s” added."
 msgstr ""
 
-#: build/admin/registry.js:251
+#: build/admin/registry.js:252
 msgid "Delete project"
 msgstr ""
 
 #. translators: %s: project name.
-#: build/admin/registry.js:252
+#: build/admin/registry.js:253
 #, js-format
 msgid "Delete the project “%s”? A project that still has accounts cannot be deleted."
 msgstr ""
 
 #. translators: %s: project name.
-#: build/admin/registry.js:253
+#: build/admin/registry.js:254
 #, js-format
 msgid "Project “%s” deleted."
 msgstr ""
 
-#: build/admin/registry.js:253
+#: build/admin/registry.js:254
 msgid "The places you post to. Nothing is pre-loaded: add the ones you use. A network is a protocol, not one server: your accounts on several Fediverse servers can share one network."
 msgstr ""
 
-#: build/admin/registry.js:253
+#: build/admin/registry.js:254
 msgid "Search networks"
 msgstr ""
 
-#: build/admin/registry.js:253
+#: build/admin/registry.js:254
 msgid "No network yet: add the first one."
 msgstr ""
 
-#: build/admin/registry.js:253
+#: build/admin/registry.js:254
 msgid "Brands or projects your accounts belong to. Each has its archive on the timeline; the lists here filter by project."
 msgstr ""
 
-#: build/admin/registry.js:253
+#: build/admin/registry.js:254
 msgid "Search projects"
 msgstr ""
 
-#: build/admin/registry.js:253
+#: build/admin/registry.js:254
 msgid "No project yet."
 msgstr ""
 
-#: build/admin/registry.js:253
+#: build/admin/registry.js:254
 msgid "Your own profiles on each network: who posted, for the timeline’s “Posted on … as @you” line. A retired account keeps its entries."
 msgstr ""
 
-#: build/admin/registry.js:253
+#: build/admin/registry.js:254
 msgid "Add a network first, in the Networks tab: an account belongs to one."
 msgstr ""
 
-#: build/admin/registry.js:253
+#: build/admin/registry.js:254
 msgid "Search accounts"
 msgstr ""
 
-#: build/admin/registry.js:253
+#: build/admin/registry.js:254
 msgid "No account yet."
 msgstr ""
 

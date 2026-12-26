@@ -63,7 +63,8 @@ export function OnePicture( { label, id, onChange } ) {
 							onClick={ open }
 						>
 							{ id
-								? __( 'Replace the picture', 'flaghoist-log' )
+								? /* translators: Button of a picture field that has a picture; it opens the Media Library to choose another one. */
+									__( 'Replace the picture', 'flaghoist-log' )
 								: __( 'Choose a picture', 'flaghoist-log' ) }
 						</Button>
 					) }

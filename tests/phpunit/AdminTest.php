@@ -89,6 +89,19 @@ class AdminTest extends Wall_TestCase {
 		$this->assertSame( '', ob_get_clean(), 'Other lists are left alone.' );
 	}
 
+	public function test_the_audience_option_is_a_text_of_its_own_for_translators(): void {
+		$this->private_entry( $this->account(), 'Friends' );
+		add_filter(
+			'gettext_with_context_flaghoist-log',
+			static fn ( string $translation, string $text, string $context ): string => 'audience and number of entries' === $context && '%1$s (%2$s)' === $text ? '%1$s [%2$s]' : $translation,
+			10,
+			3
+		);
+		ob_start();
+		Admin::filters( Post_Type::NAME, 'top' );
+		$this->assertStringContainsString( '>Friends [1]</option>', (string) ob_get_clean(), 'A translation of the audience with its number of entries changes this text and no other.' );
+	}
+
 	public function test_to_review_finds_unknown_audiences_not_reviewed_yet(): void {
 		wp_set_current_user( $this->user( 'administrator' ) );
 		$account  = $this->account();

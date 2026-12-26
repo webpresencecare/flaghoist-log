@@ -632,12 +632,12 @@ final class Entry_Editor {
 			$label = (string) array_shift( $parts );
 			foreach ( $parts as $part ) {
 				/* translators: 1: a project or network name, 2: what belongs to it (network, account). */
-				$label = sprintf( __( '%1$s: %2$s', 'flaghoist-log' ), $label, $part );
+				$label = sprintf( _x( '%1$s: %2$s', 'project, network and account', 'flaghoist-log' ), $label, $part );
 			}
 			$handle = Accounts::display_name( $account );
 			if ( str_starts_with( $handle, '@' ) ) {
 				/* translators: 1: account name, 2: its handle (@name). */
-				$label = sprintf( __( '%1$s (%2$s)', 'flaghoist-log' ), $label, $handle );
+				$label = sprintf( _x( '%1$s (%2$s)', 'account and handle', 'flaghoist-log' ), $label, $handle );
 			}
 			if ( $account['retired'] ) {
 				/* translators: %s: account name. */

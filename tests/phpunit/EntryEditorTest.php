@@ -149,6 +149,28 @@ class EntryEditorTest extends Wall_TestCase {
 		$this->assertTrue( Entry_Editor::valid_parent( $reply, $start ) );
 	}
 
+	public function test_the_parts_of_an_account_label_are_texts_of_their_own_for_translators(): void {
+		$account = $this->account();
+		$label   = static function () use ( $account ): string {
+			$options = array_column( Entry_Editor::account_options(), 'label', 'value' );
+			return (string) $options[ $account ];
+		};
+		$this->assertSame( 'Main project: Fediverse: Me on the Fediverse (@me@social.example)', $label() );
+
+		// The same two English texts mean other things elsewhere: each meaning has its context.
+		$formats = array(
+			'project, network and account' => array( '%1$s: %2$s', '%1$s > %2$s' ),
+			'account and handle'           => array( '%1$s (%2$s)', '%1$s [%2$s]' ),
+		);
+		add_filter(
+			'gettext_with_context_flaghoist-log',
+			static fn ( string $translation, string $text, string $context ): string => isset( $formats[ $context ] ) && $formats[ $context ][0] === $text ? $formats[ $context ][1] : $translation,
+			10,
+			3
+		);
+		$this->assertSame( 'Main project > Fediverse > Me on the Fediverse [@me@social.example]', $label() );
+	}
+
 	public function test_unknown_account_kind_address_and_date_are_refused(): void {
 		wp_set_current_user( $this->user( 'administrator' ) );
 		$entry = $this->entry( $this->account() );

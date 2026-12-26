@@ -29,7 +29,7 @@ import {
 	useMemo,
 	useState,
 } from '@wordpress/element';
-import { __, sprintf } from '@wordpress/i18n';
+import { __, _x, sprintf } from '@wordpress/i18n';
 import { speak } from '@wordpress/a11y';
 
 import { API, CONFIG, useNotice } from '../common';
@@ -911,7 +911,11 @@ function App() {
 						style.description &&
 						sprintf(
 							/* translators: 1: content style name, 2: its description. */
-							__( '%1$s: %2$s', 'flaghoist-log' ),
+							_x(
+								'%1$s: %2$s',
+								'content style and description',
+								'flaghoist-log'
+							),
 							style.label,
 							style.description
 						)
