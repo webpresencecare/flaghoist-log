@@ -581,7 +581,7 @@ final class Link_Preview {
 	// Copying pictures.
 
 	/**
-	 * Copies a picture into the Media Library, marked as copied by the wall (Entry::META_COPIED). Only real images
+	 * Copies a picture into the Media Library, marked as copied by the timeline (Entry::META_COPIED). Only real images
 	 * are accepted (an image content type, then core's own file type check), up to 5 MB.
 	 *
 	 * @param string $image_url Absolute address of the picture.
@@ -667,7 +667,7 @@ final class Link_Preview {
 	}
 
 	/**
-	 * The picture already copied from an address, among the pictures the wall copied (a rare admin action: one meta
+	 * The picture already copied from an address, among the pictures the timeline copied (a rare admin action: one meta
 	 * query).
 	 *
 	 * @param string $image_url Address of the picture.

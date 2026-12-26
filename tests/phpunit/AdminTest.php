@@ -1,6 +1,6 @@
 <?php
 /**
- * Core's posts list of the wall: columns, filters, and the private entries review (bulk actions "Make public" and
+ * Core's posts list of the timeline: columns, filters, and the private entries review (bulk actions "Make public" and
  * "Keep private (reviewed)", Audience).
  *
  * @package Flaghoist\Log
@@ -209,7 +209,7 @@ class AdminTest extends Wall_TestCase {
 		);
 		$accounts = Admin::config( 'log-post' )['accounts'];
 		$this->assertSame( array( $current, $retired ), array_column( $accounts, 'value' ) );
-		$this->assertSame( 'Second project: Fediverse: Zebra account (@me@example.social)', $accounts[0]['label'] );
+		$this->assertSame( 'Second project: Fediverse: Zebra account (@me@social.example)', $accounts[0]['label'] );
 		$this->assertStringEndsWith( '(retired)', $accounts[1]['label'] );
 	}
 

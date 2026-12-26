@@ -120,7 +120,7 @@ class LinkPreviewTest extends Wall_TestCase {
 	public function test_open_graph_read_with_odd_markup(): void {
 		$this->assertSame(
 			array(
-				'title'       => 'Ben & Jerry\'s best flavours',
+				'title'       => 'Example & Sample\'s best pages',
 				'description' => 'Unquoted',
 				'image_url'   => '/images/card.png',
 				'canonical'   => 'https://www.example.com/page',
@@ -152,13 +152,13 @@ class LinkPreviewTest extends Wall_TestCase {
 		$this->attachments[] = $card['image_id'];
 		$this->assertSame( 'https://www.example.com/page', $card['url'] );
 		$this->assertSame( 'https://www.example.com/page', $card['final_url'] );
-		$this->assertSame( 'Ben & Jerry\'s best flavours', $card['title'] );
+		$this->assertSame( 'Example & Sample\'s best pages', $card['title'] );
 		$this->assertSame( 'Unquoted', $card['description'] );
 		$this->assertSame( 'live', $card['source'] );
 		$this->assertGreaterThan( 0, $card['image_id'] );
 		$this->assertTrue( wp_attachment_is_image( $card['image_id'] ) );
 		$this->assertSame( 'card', get_post_meta( $card['image_id'], Entry::META_COPIED, true ) );
-		$this->assertSame( 'Ben & Jerry\'s best flavours', get_post_meta( $card['image_id'], Media_Alt::META, true ) );
+		$this->assertSame( 'Example & Sample\'s best pages', get_post_meta( $card['image_id'], Media_Alt::META, true ) );
 		$this->assertSame( 'Flaghoist Log/' . FLAGHOIST_LOG_VERSION, $this->requests[0]['args']['user-agent'] );
 		$this->assertSame( 0, $this->requests[0]['args']['redirection'], 'Redirects are followed by hand, each hop checked.' );
 

@@ -38,7 +38,7 @@ function flaghoist_log_find_post_by_remote( string $network_key, string $remote_
 }
 
 /**
- * Puts a post already published elsewhere on the wall.
+ * Puts a post already published elsewhere on the timeline.
  *
  * @param array<string, mixed> $item The item (docs/developer/archive-api.md).
  * @return int|WP_Error Post id, or an error (flaghoist_log_duplicate carries existing_id).
@@ -59,7 +59,7 @@ function flaghoist_log_update_archived_post( int $post_id, array $fields ) {
 }
 
 /**
- * The wall's archive address for a hashtag.
+ * The timeline's archive address for a hashtag.
  *
  * @param string $tag Hashtag.
  * @return string
@@ -97,7 +97,7 @@ function flaghoist_log_find_network_by_key( string $network_key ): ?array {
 }
 
 /**
- * Creates a network (ask the site owner first: the wall never creates one silently).
+ * Creates a network (ask the site owner first: the timeline never creates one silently).
  *
  * @param array<string, mixed> $data network_key and label required; publisher, handle_style, url_template, example, content_style, icon.
  * @return int|WP_Error New network id.

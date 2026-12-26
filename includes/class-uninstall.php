@@ -7,7 +7,7 @@
  *
  * Everything else stays unless "delete data" is on. The network's setting (when the plugin ran for the whole network)
  * covers every site; otherwise each site's own setting covers that site. Removed on a site that opted in: the pictures
- * the wall or an importer copied (marked), every entry, the wall's terms (networks, projects, accounts, kinds,
+ * the timeline or an importer copied (marked), every entry, the timeline's terms (networks, projects, accounts, kinds,
  * hashtags, languages, flags), the duplicate index table, the settings and the caches. The site's own uploads, posts
  * and pages are never touched.
  *
@@ -62,7 +62,7 @@ final class Uninstall {
 	}
 
 	/**
-	 * Deletes the current site's wall.
+	 * Deletes the current site's timeline.
 	 *
 	 * @return void
 	 */
@@ -83,7 +83,7 @@ final class Uninstall {
 			}
 		} while ( $ids );
 
-		// Every term of the wall's taxonomies (the accounts' connection details are gone already: run()).
+		// Every term of the timeline's taxonomies (the accounts' connection details are gone already: run()).
 		$taxonomies = array( Taxonomies::NETWORK, Taxonomies::WORKSPACE, Taxonomies::KIND, Taxonomies::HASHTAG, Taxonomies::LANGUAGE, Taxonomies::ACCOUNT, Taxonomies::FLAG );
 		$in         = implode( ',', array_fill( 0, count( $taxonomies ), '%s' ) );
 		// phpcs:disable WordPress.DB.PreparedSQLPlaceholders -- placeholders built from a fixed list.
@@ -108,7 +108,7 @@ final class Uninstall {
 		}
 		wp_cache_set_terms_last_changed();
 
-		// Pictures the wall or an importer copied (files included), once the entries are gone: only those nothing
+		// Pictures the timeline or an importer copied (files included), once the entries are gone: only those nothing
 		// else uses (a page that shows a copied link card picture keeps it).
 		$pictures = array_map( 'intval', $wpdb->get_col( $wpdb->prepare( "SELECT DISTINCT post_id FROM {$wpdb->postmeta} WHERE meta_key = %s", Entry::META_COPIED ) ) );
 		Media_Cleanup::delete_unused( $pictures );
@@ -133,7 +133,7 @@ final class Uninstall {
 		// With a persistent object cache, transients live there, not in the options table.
 		delete_transient( Archive_Api::YEAR_COUNTS_TRANSIENT );
 
-		// The wall's addresses go with it.
+		// The timeline's addresses go with it.
 		delete_option( 'rewrite_rules' );
 		// No wp_cache_flush(): with a shared object cache (Redis) it would empty every site's cache, once per site. The
 		// deleted rows were forgotten one by one above; link card and video caches left there expire by themselves.

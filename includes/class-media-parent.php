@@ -2,11 +2,12 @@
 /**
  * Copied pictures follow their entry's visibility.
  *
- * A picture the wall or an importer copies (Entry::META_COPIED) is attached to the entry that shows it (`post_parent`),
- * so WordPress's own checks treat it like that entry: the media REST route never gives visitors a picture of a private,
- * draft or trashed entry. Only an unattached copied picture is attached; one already attached (to another entry that
- * shares it) keeps its parent. Deleting an entry for good detaches its copied pictures first: WordPress would move
- * them to the entry's parent, which for a reply is the previous entry of the thread, an entry that does not show them.
+ * A picture the timeline or an importer copies (Entry::META_COPIED) is attached to the entry that shows it
+ * (`post_parent`), so WordPress's own checks treat it like that entry: the media REST route never gives visitors a
+ * picture of a private, draft or trashed entry. Only an unattached copied picture is attached; one already attached (to
+ * another entry that shares it) keeps its parent. Deleting an entry for good detaches its copied pictures first:
+ * WordPress would move them to the entry's parent, which for a reply is the previous entry of the thread, an entry that
+ * does not show them.
  *
  * For anyone who cannot upload files (and so cannot browse the Media Library anyway), the media REST route also leaves
  * out every copied picture that is not attached to a published entry without a password: an unattached one (copied
@@ -211,7 +212,7 @@ final class Media_Parent {
 	}
 
 	/**
-	 * Whether a picture may be listed to anyone: not one the wall copied, or one attached to a published entry (or
+	 * Whether a picture may be listed to anyone: not one the timeline copied, or one attached to a published entry (or
 	 * other post) without a password.
 	 *
 	 * @param WP_Post $attachment Attachment.
@@ -240,7 +241,7 @@ final class Media_Parent {
 	}
 
 	/**
-	 * How many pictures the wall copied, or of those how many are unattached.
+	 * How many pictures the timeline copied, or of those how many are unattached.
 	 *
 	 * @param bool $unattached Only unattached ones.
 	 * @return int

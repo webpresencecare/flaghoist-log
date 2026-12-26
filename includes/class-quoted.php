@@ -29,7 +29,7 @@ final class Quoted {
 	 * markup, sanitized here), `image_ids` (attachments already in the Media Library), optionally `link`
 	 * (the original's own link card: url, title, description, image_id) and `unavailable` (true when the original
 	 * could not be read any more: deleted, or from an account that is private or blocks you; such a copy may hold
-	 * nothing else, and the wall then says "Reposted a deleted post"). `unavailable` is only stored when true.
+	 * nothing else, and the timeline then says "Reposted a deleted post"). `unavailable` is only stored when true.
 	 *
 	 * @param mixed $quoted The snapshot.
 	 * @return array<string, mixed>
@@ -140,9 +140,9 @@ final class Quoted {
 
 	/**
 	 * The plain text of a snapshot (author, handle, text, its link card's title and description), kept in the
-	 * post's EXCERPT so the wall's free-text search finds a post by what it quoted: WordPress's own search
+	 * post's EXCERPT so the timeline's free-text search finds a post by what it quoted: WordPress's own search
 	 * already covers title, excerpt and content, so this costs no extra query. The post type does not
-	 * support excerpts, so the field is never shown in the editor, REST or the wall's templates; it is search
+	 * support excerpts, so the field is never shown in the editor, REST or the timeline's templates; it is search
 	 * text only.
 	 *
 	 * @param mixed $quoted A snapshot.
@@ -169,7 +169,7 @@ final class Quoted {
 	 * Brings a post's search excerpt in line with its snapshot (repair, used by `wp flaghoist-log reindex`). Writes
 	 * the column directly: no save hooks, no revisions, nothing else about the post changes.
 	 *
-	 * @param int $post_id Wall post id.
+	 * @param int $post_id Log post id.
 	 * @return bool Whether the excerpt was changed.
 	 */
 	public static function sync_excerpt( int $post_id ): bool {

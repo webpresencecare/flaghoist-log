@@ -1,6 +1,6 @@
 <?php
 /**
- * The wall's blocks: registration, what each one renders for real entries, the bindings source and the editor's
+ * The timeline's blocks: registration, what each one renders for real entries, the bindings source and the editor's
  * preview route.
  *
  * @package Flaghoist\Log
@@ -223,7 +223,7 @@ class BlocksTest extends Wall_TestCase {
 		$entry = $this->entry( $this->account() );
 		$html  = $this->render( 'posted-on', $entry );
 		$this->assertStringContainsString( 'Posted on <a href=', $html );
-		$this->assertStringContainsString( '>Fediverse</a> as <a class="flaghoist-log-account" href="https://example.social/@me" target="_blank" rel="me noopener noreferrer">@me@example.social</a>', $html );
+		$this->assertStringContainsString( '>Fediverse</a> as <a class="flaghoist-log-account" href="https://social.example/@me" target="_blank" rel="me noopener noreferrer">@me@social.example</a>', $html );
 		$this->assertStringNotContainsString( 'flaghoist-log-network-icon-wrap', $this->render( 'posted-on', $entry, array( 'showIcon' => false ) ) );
 
 		add_filter( 'flaghoist_log_network_icon_html', static fn(): string => '<svg aria-hidden="true"><path d="M0 0h1v1z"/></svg><script>alert(1)</script>' );
@@ -236,7 +236,7 @@ class BlocksTest extends Wall_TestCase {
 
 	public function test_entry_date_links_where_asked(): void {
 		$entry = $this->entry( $this->account() );
-		$this->assertStringContainsString( 'href="https://example.social/@me/', $this->render( 'entry-date', $entry ) );
+		$this->assertStringContainsString( 'href="https://social.example/@me/', $this->render( 'entry-date', $entry ) );
 		$this->assertStringContainsString( 'href="' . esc_url( (string) get_permalink( $entry ) ) . '"', $this->render( 'entry-date', $entry, array( 'linkTo' => 'entry' ) ) );
 		$none = $this->render(
 			'entry-date',
@@ -458,8 +458,8 @@ class BlocksTest extends Wall_TestCase {
 		$values = Bindings::values( $entry );
 		$this->assertSame( Bindings::KEYS, array_keys( $values ) );
 		$this->assertSame( 'Fediverse', $values['network'] );
-		$this->assertSame( '@me@example.social', $values['account'] );
-		$this->assertSame( 'https://example.social/@me', $values['account_url'] );
+		$this->assertSame( '@me@social.example', $values['account'] );
+		$this->assertSame( 'https://social.example/@me', $values['account_url'] );
 		$this->assertSame( 'Main project', $values['project'] );
 		$this->assertSame( 'https://example.org/a', $values['link_url'] );
 

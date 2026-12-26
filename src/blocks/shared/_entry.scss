@@ -1,7 +1,7 @@
 /*
- * Shared by the wall's block styles. Every rule is wrapped in :where() (zero
- * specificity), so a block's own design settings (colour, typography, spacing,
- * border) and the theme always win. Colours come from the theme: only
+ * Shared by the timeline's block styles. Every rule is wrapped in :where()
+ * (zero specificity), so a block's own design settings (colour, typography,
+ * spacing, border) and the theme always win. Colours come from the theme: only
  * currentColor mixes are used. A rule shared by several blocks is in each of
  * their styles; identical zero-specificity rules do not conflict.
  */

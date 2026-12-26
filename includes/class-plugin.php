@@ -47,13 +47,13 @@ final class Plugin {
 		Updater::init();
 
 		/**
-		 * Fires once the wall is ready (plugins_loaded, priority 5): plugins that build on it hook in here.
+		 * Fires once the timeline is ready (plugins_loaded, priority 5): plugins that build on it hook in here.
 		 */
 		do_action( 'flaghoist_log_loaded' );
 	}
 
 	/**
-	 * Activation: the table on this site (or on every site when activated for the whole network), and the wall's
+	 * Activation: the table on this site (or on every site when activated for the whole network), and the timeline's
 	 * addresses on the next request.
 	 *
 	 * @param bool $network_wide Activated for the whole network.
@@ -77,7 +77,7 @@ final class Plugin {
 	}
 
 	/**
-	 * Deactivation: the wall's addresses go with the next rewrite flush. Keeps every piece of data.
+	 * Deactivation: the timeline's addresses go with the next rewrite flush. Keeps every piece of data.
 	 *
 	 * @return void
 	 */

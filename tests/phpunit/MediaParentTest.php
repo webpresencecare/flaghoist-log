@@ -88,7 +88,7 @@ class MediaParentTest extends Wall_TestCase {
 					'title'    => 'Example',
 					'image_id' => $card,
 				),
-				'reference_url' => 'https://example.social/@jane/1',
+				'reference_url' => 'https://social.example/@jane/1',
 				'quoted'        => array(
 					'author_name'  => 'Jane',
 					'content_html' => '<p>Hi</p>',

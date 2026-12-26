@@ -1,6 +1,7 @@
 <?php
 /**
- * On a single site (phpunit-single.xml.dist): settings, an entry on the wall, uninstall with and without the opt-in.
+ * On a single site (phpunit-single.xml.dist): settings, an entry on the timeline, uninstall with and without the
+ * opt-in.
  *
  * @package Flaghoist\Log
  */

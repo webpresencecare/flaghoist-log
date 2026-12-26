@@ -1,9 +1,9 @@
 <?php
 /**
- * What the editor shows inside the wall's blocks: the real entries, rendered by the same code as the site.
+ * What the editor shows inside the timeline's blocks: the real entries, rendered by the same code as the site.
  *
- * `GET /flaghoist-log/v1/block-preview?ids=1,2,3` (people who can edit wall posts only) answers, for each entry, the
- * parts of every entry block (wrapper tag, classes, attributes, inner HTML: Blocks::build_*()), the values of the
+ * `GET /flaghoist-log/v1/block-preview?ids=1,2,3` (people who can edit log posts only) answers, for each entry,
+ * the parts of every entry block (wrapper tag, classes, attributes, inner HTML: Blocks::build_*()), the values of the
  * bindings source and what the date and thread blocks need. One request serves every block of every entry a Query
  * Loop shows (src/blocks/shared/store.js gathers them). `GET /flaghoist-log/v1/block-preview/years` answers the year
  * index.
@@ -77,7 +77,7 @@ final class Block_Preview {
 	}
 
 	/**
-	 * Who may see previews: whoever can edit wall posts.
+	 * Who may see previews: whoever can edit log posts.
 	 *
 	 * @return bool
 	 */
@@ -87,7 +87,7 @@ final class Block_Preview {
 	}
 
 	/**
-	 * The previews of the entries asked for (null for an id that is not a wall entry the user may read).
+	 * The previews of the entries asked for (null for an id that is not a timeline entry the user may read).
 	 *
 	 * @param WP_REST_Request $request Request.
 	 * @return WP_REST_Response

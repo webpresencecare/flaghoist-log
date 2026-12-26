@@ -184,12 +184,12 @@ class RestTest extends Wall_TestCase {
 				'label'        => 'Me',
 				'network_id'   => $network,
 				'workspace_id' => $project,
-				'handle'       => '@me@example.social',
+				'handle'       => '@me@social.example',
 			)
 		);
 		$this->assertSame( 201, $created->get_status() );
 		$account = $created->get_data();
-		$this->assertSame( 'me@example.social', $account['handle'], 'The leading @ goes.' );
+		$this->assertSame( 'me@social.example', $account['handle'], 'The leading @ goes.' );
 		$this->assertFalse( $account['retired'] );
 		$this->assertSame( array(), $account['connection_fields'] );
 
@@ -239,7 +239,7 @@ class RestTest extends Wall_TestCase {
 			'POST',
 			'accounts/' . $account . '/connection',
 			array(
-				'server'       => 'https://example.social',
+				'server'       => 'https://social.example',
 				'access_token' => $token,
 			)
 		);
@@ -417,8 +417,8 @@ class RestTest extends Wall_TestCase {
 				'published_local' => '2024-05-10T12:30:00',
 				'kind'            => 'post',
 				'text'            => 'Logged by hand #Flaghoist',
-				'remote_post_id'  => 'https://example.social/objects/by-hand',
-				'remote_post_url' => 'https://example.social/@me/by-hand',
+				'remote_post_id'  => 'https://social.example/objects/by-hand',
+				'remote_post_url' => 'https://social.example/@me/by-hand',
 				'hashtags'        => array( '#extra' ),
 				'stats'           => array( 'likes' => 3 ),
 			)
@@ -428,7 +428,7 @@ class RestTest extends Wall_TestCase {
 		$this->assertSame( Post_Type::NAME, get_post_type( $id ) );
 		$this->assertSame( 'logged', Entry::origin( $id ) );
 		$this->assertSame( 'publish', get_post_status( $id ) );
-		$this->assertSame( 'https://example.social/@me/by-hand', get_post_meta( $id, Entry::META_REMOTE_URL, true ) );
+		$this->assertSame( 'https://social.example/@me/by-hand', get_post_meta( $id, Entry::META_REMOTE_URL, true ) );
 		$this->assertEqualsCanonicalizing( array( 'Flaghoist', 'extra' ), wp_get_object_terms( $id, 'flaghoist_log_hashtag', array( 'fields' => 'names' ) ) );
 		$this->assertSame( $before + 1, $count() );
 
@@ -439,7 +439,7 @@ class RestTest extends Wall_TestCase {
 				'account_id'      => $account,
 				'published_local' => '2024-05-10T12:30:00',
 				'text'            => 'The same post',
-				'remote_post_id'  => 'https://example.social/objects/by-hand',
+				'remote_post_id'  => 'https://social.example/objects/by-hand',
 			)
 		);
 		$this->assertSame( 409, $again->get_status(), 'A post already on the wall is refused.' );
@@ -450,8 +450,8 @@ class RestTest extends Wall_TestCase {
 	public function test_refused_log_save_keeps_a_picture_another_entry_uses(): void {
 		wp_set_current_user( $this->user( 'administrator' ) );
 		$account = $this->account();
-		$shared  = 'https://example.social/media/shared.jpg';
-		// A picture the wall copied before, used by an older entry: sideload_image() hands it back again.
+		$shared  = 'https://social.example/media/shared.jpg';
+		// A picture the timeline copied before, used by an older entry: sideload_image() hands it back again.
 		$used = self::factory()->attachment->create_upload_object( DIR_TESTDATA . '/images/canola.jpg' );
 		update_post_meta( $used, Entry::META_COPIED, 'card' );
 		update_post_meta( $used, Link_Preview::META_SOURCE, sha1( $shared ) );
@@ -474,7 +474,7 @@ class RestTest extends Wall_TestCase {
 						'keep' => true,
 					),
 					array(
-						'url'  => 'https://example.social/media/gone.jpg',
+						'url'  => 'https://social.example/media/gone.jpg',
 						'alt'  => '',
 						'keep' => true,
 					),

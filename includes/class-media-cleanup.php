@@ -1,12 +1,12 @@
 <?php
 /**
- * Deleting an entry for good also deletes the pictures the wall copied for it, when nothing else uses them.
+ * Deleting an entry for good also deletes the pictures the timeline copied for it, when nothing else uses them.
  *
- * Only pictures the wall copied into the Media Library are ever considered: those marked Entry::META_COPIED (`card`: a
- * link card's or a logged post's picture; `import`: an importer's copy). A picture uploaded or chosen from the Media
- * Library carries no marker and is never deleted, nor is a network icon. A copied picture is kept as soon as anything
- * else may still use it: another entry's pictures, link card or quoted copy, a featured image, a network icon, any
- * post's content, or a parent that is not an entry. Moving an entry to the Trash changes nothing; only
+ * Only pictures the timeline copied into the Media Library are ever considered: those marked Entry::META_COPIED
+ * (`card`: a link card's or a logged post's picture; `import`: an importer's copy). A picture uploaded or chosen from
+ * the Media Library carries no marker and is never deleted, nor is a network icon. A copied picture is kept as soon as
+ * anything else may still use it: another entry's pictures, link card or quoted copy, a featured image, a network icon,
+ * any post's content, or a parent that is not an entry. Moving an entry to the Trash changes nothing; only
  * "Delete permanently" (or emptying the Trash) does.
  *
  * @package Flaghoist\Log
@@ -63,7 +63,7 @@ final class Media_Cleanup {
 			return;
 		}
 		/**
-		 * Filters whether deleting an entry for good also deletes the pictures the wall copied for it that nothing
+		 * Filters whether deleting an entry for good also deletes the pictures the timeline copied for it that nothing
 		 * else uses.
 		 *
 		 * @param bool    $delete Default true.
@@ -113,7 +113,7 @@ final class Media_Cleanup {
 	}
 
 	/**
-	 * Whether an attachment is a picture the wall copied (and so may delete).
+	 * Whether an attachment is a picture the timeline copied (and so may delete).
 	 *
 	 * @param int $attachment_id Attachment id.
 	 * @return bool

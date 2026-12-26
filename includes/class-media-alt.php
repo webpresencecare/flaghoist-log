@@ -1,6 +1,6 @@
 <?php
 /**
- * Alternative text for every picture of a wall entry.
+ * Alternative text for every picture of a timeline entry.
  *
  * A picture that reaches an entry (its pictures, its link card's picture, the pictures of the post it quotes) always
  * ends up with alt text. Alt text it already has (copied from the original post, or typed in the Media Library) is kept

@@ -1,9 +1,9 @@
 <?php
 /**
- * The wall's query rules: request parameters in, WP_Query variables out, so the `pre_get_posts` hook (Wall) and the
- * filter blocks (Blocks) can never disagree.
+ * The query rules of the timeline (`wall` in the code): request parameters in, WP_Query variables out, so the
+ * `pre_get_posts` hook (Wall) and the filter blocks (Blocks) can never disagree.
  *
- * Rules, for a wall view:
+ * Rules, for a timeline view:
  * - one item per cross-post group: the entries flagged `sibling` (Taxonomies::FLAG_SIBLING) are left out;
  * - only the first post of a self-thread (replies carry `post_parent`);
  * - kinds in the "hidden" setting left out unless asked for;
@@ -24,7 +24,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Wall query rules.
+ * Timeline query rules.
  *
  * @phpstan-type Params array{network?: string, project?: string, kind?: string, language?: string, year?: int, month?: int, q?: string}
  * @phpstan-type Options array{hidden_kinds?: list<string>, in_kind_archive?: bool, per_page?: int, searching?: bool}
@@ -53,9 +53,9 @@ final class Wall_Query {
 	 * month without a valid year is dropped; a value that is not what its parameter must be (an array, an overlong
 	 * string, a year of 12345) is dropped rather than guessed at.
 	 *
-	 * The date is `yr` and `mo`, not `year`: `year` is a core query var, so `/wall/?year=2014` would be redirected to
-	 * the core date archive. The text is `q`, not `s`: a request with `s` is a core search, which picks the theme's
-	 * search template instead of the wall's.
+	 * The date is `yr` and `mo`, not `year`: `year` is a core query var, so `/timeline/?year=2014` would be redirected
+	 * to the core date archive. The text is `q`, not `s`: a request with `s` is a core search, which picks the theme's
+	 * search template instead of the timeline's.
 	 *
 	 * @param mixed $request Request parameters.
 	 * @return Params
@@ -134,7 +134,7 @@ final class Wall_Query {
 	}
 
 	/**
-	 * The WP_Query variables of the wall's rules.
+	 * The WP_Query variables of the timeline's rules.
 	 *
 	 * @param array<string, mixed> $params  From params_from_request().
 	 * @param array<string, mixed> $options hidden_kinds (kinds left out unless asked for), in_kind_archive (the request
@@ -209,7 +209,7 @@ final class Wall_Query {
 
 	/**
 	 * Published entries per year of the unfiltered feed (siblings, thread replies and hidden kinds left out), newest
-	 * year first. Cached in one transient that the archive API clears once per batch and the wall on any publish,
+	 * year first. Cached in one transient that the archive API clears once per batch and the timeline on any publish,
 	 * unpublish, deletion or change of the hidden kinds.
 	 *
 	 * @return array<int, int> Year → count.

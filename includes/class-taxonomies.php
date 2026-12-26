@@ -1,10 +1,10 @@
 <?php
 /**
- * The wall's taxonomies.
+ * The timeline's taxonomies.
  *
- * Public (archives, filters, REST): network, project (workspace), kind, hashtag, language. Private: the account each
- * entry belongs to, and flags (`sibling`: a cross-post that is not the group's shown entry, left out of the feed with
- * an indexed term instead of a slow meta query).
+ * Public (archives, filters, REST): network, project (`workspace` in the code), kind, hashtag, language. Private: the
+ * account each entry belongs to, and flags (`sibling`: a cross-post that is not the group's shown entry, left out of
+ * the feed with an indexed term instead of a slow meta query).
  *
  * Networks, projects and accounts are the plugin's registries (Networks, Workspaces, Accounts): one term each, their
  * fields in term meta. An entry's network and project follow from its account.

@@ -1,6 +1,6 @@
 <?php
 /**
- * The wall's post type: every entry, whatever its origin, is one `flaghoist_log_post`.
+ * The timeline's post type: every entry, whatever its origin, is one `flaghoist_log_post`.
  *
  * @package Flaghoist\Log
  */

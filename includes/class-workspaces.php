@@ -1,6 +1,6 @@
 <?php
 /**
- * Projects (called workspaces in the code): the brands or projects accounts belong to ("My blog", "Acme Studio").
+ * Projects (`workspace` in the code): the brands or projects accounts belong to ("My blog", "Acme Studio").
  * Each is a term of the public project taxonomy (its archive is `/project/<slug>/`), with a colour in term meta.
  *
  * @package Flaghoist\Log

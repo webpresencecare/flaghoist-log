@@ -1,5 +1,5 @@
 /**
- * The wall entry id of a block context, 0 when there is none (a template,
+ * The timeline entry id of a block context, 0 when there is none (a template,
  * another post type). Shared by the blocks and the bindings source.
  */
 import { POST_TYPE } from './store';

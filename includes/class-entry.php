@@ -1,6 +1,6 @@
 <?php
 /**
- * A wall entry: the names of its stored fields, and how its title, address and plain text are made.
+ * A timeline entry: the names of its stored fields, and how its title, address and plain text are made.
  *
  * Every entry is one `flaghoist_log_post`. Its account is a term of the private account taxonomy (Taxonomies::ACCOUNT);
  * its other fields are the post meta below.
@@ -23,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 final class Entry {
 
-	/** How it got onto the wall: `logged`, `import`, or another plugin's word (a publisher). */
+	/** How it got onto the timeline: `logged`, `import`, or another plugin's word (a publisher). */
 	public const META_ORIGIN = '_flaghoist_log_origin';
 
 	/** The network's key, copied from the account (for the duplicate index). */
@@ -76,8 +76,8 @@ final class Entry {
 	public const UNKNOWN_AUDIENCE = 'Unknown';
 
 	/**
-	 * Attachment marker: a picture the wall copied (`card`: a link card's picture; `import`: an importer's copy). Only
-	 * marked pictures are ever deleted automatically.
+	 * Attachment marker: a picture the timeline copied (`card`: a link card's picture; `import`: an importer's copy).
+	 * Only marked pictures are ever deleted automatically.
 	 */
 	public const META_COPIED = '_flaghoist_log_copied';
 
@@ -221,7 +221,7 @@ final class Entry {
 	}
 
 	/**
-	 * How the entry got onto the wall (empty when another plugin wrote it without saying).
+	 * How the entry got onto the timeline (empty when another plugin wrote it without saying).
 	 *
 	 * @param int $post_id Post id.
 	 * @return string

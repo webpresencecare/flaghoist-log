@@ -1,6 +1,6 @@
 <?php
 /**
- * The archive API: how posts already published elsewhere get onto the wall (Log a post, Flaghoist Log Import, any
+ * The archive API: how posts already published elsewhere get onto the timeline (Log a post, Flaghoist Log Import, any
  * plugin). It records; it never sends anything. The public functions are in includes/functions.php; their contract is
  * versioned (`flaghoist_log_archive_api_version()`) and documented in docs/developer/archive-api.md.
  *
@@ -28,7 +28,7 @@ final class Archive_Api {
 	/** Version of the public contract. Bump only for a breaking change. */
 	public const VERSION = 1;
 
-	/** The wall's per-year entry counts (year index). */
+	/** The timeline's per-year entry counts (year index). */
 	public const YEAR_COUNTS_TRANSIENT = 'flaghoist_log_year_counts';
 
 	/** Statuses an archived entry may have. */
@@ -112,7 +112,7 @@ final class Archive_Api {
 	}
 
 	/**
-	 * The wall's archive address for a hashtag, whether or not the term exists yet.
+	 * The timeline's archive address for a hashtag, whether or not the term exists yet.
 	 *
 	 * @param string $tag Hashtag, with or without #.
 	 * @return string
@@ -137,7 +137,7 @@ final class Archive_Api {
 
 	/**
 	 * A contact's handle on a network, found by name, from whoever answers `flaghoist_log_contact_handle_by_name` (a
-	 * publisher's contacts). The wall has no contacts of its own.
+	 * publisher's contacts). The timeline has no contacts of its own.
 	 *
 	 * @param string $name        Name in an export.
 	 * @param string $network_key Network key.
@@ -237,7 +237,7 @@ final class Archive_Api {
 		}
 		$title = Entry::make_title( $style, $content, $explicit, $video_url );
 		if ( '' !== $reaction ) {
-			// A reaction has no words of its own: its title is the wall's sentence ("Liked a post by Jane Doe").
+			// A reaction has no words of its own: its title is the timeline's sentence ("Liked a post by Jane Doe").
 			$target = isset( $item['reaction_target'] ) && 'comment' === $item['reaction_target'] ? 'comment' : 'post';
 			$title  = Reactions::sentence( $reaction, $quoted, $reference_url, $target );
 		}

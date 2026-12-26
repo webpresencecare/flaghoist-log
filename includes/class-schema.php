@@ -27,7 +27,7 @@ final class Schema {
 	/** The site's schema version. */
 	public const VERSION_OPTION = 'flaghoist_log_db_version';
 
-	/** Set when the wall's addresses changed: rewrite rules are flushed once, late on the next request. */
+	/** Set when the timeline's addresses changed: rewrite rules are flushed once, late on the next request. */
 	public const FLUSH_OPTION = 'flaghoist_log_flush_rewrite';
 
 	/** The table's name, after the site's prefix. */
@@ -124,7 +124,7 @@ final class Schema {
 	}
 
 	/**
-	 * Asks for a rewrite flush on the next request (the wall's or an archive's address word changed).
+	 * Asks for a rewrite flush on the next request (the timeline's or an archive's address word changed).
 	 *
 	 * @return void
 	 */

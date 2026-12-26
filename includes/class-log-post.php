@@ -122,7 +122,7 @@ final class Log_Post {
 	}
 
 	/**
-	 * Links to an entry already on the wall.
+	 * Links to an entry already on the timeline.
 	 *
 	 * @param int $post_id Entry.
 	 * @return list<array{label: string, url: string}>
@@ -147,7 +147,7 @@ final class Log_Post {
 	}
 
 	/**
-	 * The "already on the wall" warning.
+	 * The "already on the timeline" warning.
 	 *
 	 * @param int $post_id Existing entry.
 	 * @return array{status: string, message: string, actions: list<array{label: string, url: string}>}

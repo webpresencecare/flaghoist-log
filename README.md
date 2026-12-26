@@ -35,7 +35,7 @@ The family: **Flaghoist Log** (this one: the timeline, works alone), **Flaghoist
 **For developers**
 
 - The archive API (`flaghoist_log_insert_archived_post()` and friends, `docs/developer/archive-api.md`): race-safe duplicate detection through the one table, `{prefix}flaghoist_log_remote_ids`.
-- Registries (content styles, kinds, reactions) and filters: `docs/developer/hooks.md`.
+- Registries (content styles, kinds, reactions) and filters: `docs/developer/hooks.md`, which also explains the two names in the code that differ from the screens' (`wall` for the timeline, `workspace` for a project).
 - The incoming route (`flaghoist-log/v1/incoming`, `docs/developer/incoming.md`): Flaghoist Outbound on another site sends its posts here, signed in with an application password of a user with the Author role on this site (`docs/user/receiving-posts.md`).
 - WP-CLI: `wp flaghoist-log reindex`, `wp flaghoist-log fix-alt [--dry-run]`, `wp flaghoist-log attach-pictures [--dry-run]` (attaches pictures copied before 0.2.3 to their log post, so they follow its visibility).
 
@@ -84,7 +84,7 @@ Without anyone asking:
 
 ## Development
 
-The blocks, the editor parts and the admin screens are built with `@wordpress/scripts` (`src/` into `build/`, committed: the release zip ships it as built and tested). The blocks build also writes `build/blocks/blocks-manifest.php` (`--blocks-manifest`), which registers every block in one call (`wp_register_block_types_from_metadata_collection()`): a new block is a new folder in `src/blocks/`, nothing to add in PHP. Block icons come from `@wordpress/icons`, menu icons are core icon names (`core/<name>`, `wp-includes/assets/icon-library-manifest.php`). The public timeline needs no JavaScript (the filters are a plain form); front-end behavior, if any is added, uses the Interactivity API. Typography and border supports keep core's `__experimental*` names: core 7.2 has no stable ones yet. DataViews and DataForm (`@wordpress/dataviews/wp`) are bundled: WordPress does not provide it.
+The blocks, the editor parts and the admin screens are built with `@wordpress/scripts` (`src/` into `build/`, committed: the release zip ships it as built and tested). The blocks build also writes `build/blocks/blocks-manifest.php` (`--blocks-manifest`), which registers every block in one call (`wp_register_block_types_from_metadata_collection()`): a new block is a new folder in `src/blocks/`, nothing to add in PHP. Block icons come from `@wordpress/icons`, menu icons are core icon names (`core/<name>`, `wp-includes/assets/icon-library-manifest.php`). The public timeline needs no JavaScript (the filters are a plain form); front-end behavior, if any is added, uses the Interactivity API. Typography and border supports keep core's `__experimental*` names: core 7.2 has no stable ones yet. DataViews and DataForm (`@wordpress/dataviews/wp`) are bundled: WordPress does not provide it. After every build, `bin/guard-build.mjs` adds the direct access guard to the generated PHP files (`bin/build-zip.sh` refuses a build without it), and `bin/third-party-notices.js` writes `build/third-party-notices.txt`: the npm packages whose code webpack put into the built files (`webpack.config.js` adds that list to wp-scripts' own configuration), each with its version, license and license text.
 
 ```
 npm install
@@ -105,7 +105,15 @@ vendor/bin/phpunit                              # multisite
 vendor/bin/phpunit -c phpunit-single.xml.dist   # single site
 ```
 
-PHPUnit runs on its own test database, never on a site's data. The Playwright tests (`tests/e2e/`) run against a WordPress site with WP-CLI and the plugin active, WordPress in the folder the `E2E_WP_PATH` environment variable names (or where WP-CLI finds it from the current folder), with your own `playwright.config` (`baseURL` the site, logged in as an administrator) and two packages `package.json` does not list (`npm install --no-save @playwright/test @axe-core/playwright`); they put back every setting and delete what they made.
+PHPUnit runs on its own test database, never on a site's data.
+
+**Browser tests.** The Playwright tests in `tests/e2e/` are not run on GitHub, and nothing in this repository installs or configures Playwright. To run them you need `@playwright/test` and `@axe-core/playwright` installed yourself; a Playwright configuration of your own (`testDir` this folder, `baseURL` the site's address, and the stored login of an administrator of that site); and WP-CLI (`wp`) on the same machine, working on that site. The tests read one environment variable, `E2E_WP_PATH` (the WordPress folder; without it WP-CLI finds WordPress from the folder the tests run in). They expect a WordPress site used for tests, never a live one: in English, with pretty permalinks, and Flaghoist Log active with its settings as on a new site (the timeline at its own address, the RSS feeds of log posts on). They create and delete a network, a project, an account and log posts, and put back the settings they change.
+
+**Translations.** `languages/flaghoist-log.pot` is the template translators start from, made with WP-CLI from the PHP files and the built scripts. Refresh it after `npm run build` when texts have changed, from the plugin's folder:
+
+```
+wp i18n make-pot . languages/flaghoist-log.pot --exclude=node_modules,vendor,tests,src,bin,stubs,dist --headers='{"Report-Msgid-Bugs-To":"https://github.com/webpresencecare/flaghoist-log/issues"}'
+```
 
 **On GitHub** (`.github/workflows/ci.yml`, every push to `main` and every pull request): php -l on PHP 8.4 and 8.5, PHPCS, PHPStan (PHP 8.4), JavaScript and style lint with a fresh build equal to the committed `build/`, PHPUnit multisite and single site on PHP 8.4 and 8.5 against the newest WordPress release and the nightly (`bin/install-wp-tests.sh`). Playwright stays local (it needs a running WordPress site). Wait for the green tick on the commit before tagging a release: a tag `vX.Y.Z` builds `<slug>.zip` (`bin/build-zip.sh`) and publishes the release.
 
@@ -119,4 +127,4 @@ Reviews, tests and issues are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-GPL-2.0-or-later.
+GPL-2.0-or-later. The built scripts contain code of npm packages under their own licenses (most of them MIT): `build/third-party-notices.txt`, also in the release zip, names each one with its version and its license text.

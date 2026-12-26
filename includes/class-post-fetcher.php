@@ -344,7 +344,7 @@ final class Post_Fetcher {
 	/**
 	 * A social network's HTML post (ActivityPub `content`, a Mastodon status) to block markup, read with the HTML API:
 	 * paragraphs, lists, quotes, code and headings are kept, everything else becomes inline text; hashtag links become
-	 * plain `#tags` (the wall links hashtags to its own archive), Mastodon's shortened link text becomes the full
+	 * plain `#tags` (the timeline links hashtags to its own archive), Mastodon's shortened link text becomes the full
 	 * address, mention links are kept, the "RE:" line Mastodon adds in front of a quote is dropped, and two line breaks
 	 * in a row start a new paragraph.
 	 *
@@ -768,7 +768,7 @@ final class Post_Fetcher {
 			} elseif ( 'app.bsky.richtext.facet#mention' === $type && '' !== $did ) {
 				$href = 'https://bsky.app/profile/' . str_replace( '%3A', ':', rawurlencode( $did ) );
 			}
-			// A tag stays plain text: the wall links hashtags to its own archive.
+			// A tag stays plain text: the timeline links hashtags to its own archive.
 			$pieces[] = array( substr( $text, $start, $end - $start ), $href );
 			$cursor   = $end;
 		}
@@ -868,7 +868,7 @@ final class Post_Fetcher {
 
 	/**
 	 * Whether a Bluesky post's author (or the post) carries the `!no-unauthenticated` label: the author asked Bluesky
-	 * not to show them to logged-out visitors, so a public wall keeps no copy of their words, name or pictures.
+	 * not to show them to logged-out visitors, so a public timeline keeps no copy of their words, name or pictures.
 	 *
 	 * @param array<mixed> $view Post or record view (`author.labels`, `labels`).
 	 * @return bool

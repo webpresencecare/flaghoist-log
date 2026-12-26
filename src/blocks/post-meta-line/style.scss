@@ -2,7 +2,10 @@
 @use "../shared/meta-line";
 @use "../shared/network";
 
-/* A post-meta-line block saved without inner blocks: the one-line form. */
+/*
+ * A post-meta-line block saved without inner blocks: the one-line form
+ * ("legacy" in the class name means that form).
+ */
 :where(.flaghoist-log-meta-line-legacy) {
 	display: block;
 }

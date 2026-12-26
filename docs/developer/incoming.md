@@ -15,7 +15,7 @@ What the sender's Test reads: the password works, and which accounts can receive
 	"api": 1,
 	"version": "0.2.0",
 	"accounts": [
-		{ "network_key": "fedi", "handle": "me@example.social", "label": "Me on the Fediverse", "retired": false }
+		{ "network_key": "fedi", "handle": "me@social.example", "label": "Me on the Fediverse", "retired": false }
 	]
 }
 ```

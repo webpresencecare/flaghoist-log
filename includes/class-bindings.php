@@ -1,11 +1,11 @@
 <?php
 /**
  * Block bindings source `flaghoist-log/entry`: any core block (Paragraph, Heading, Button, Image...) can show a value
- * of the wall entry in context, bound to `{ "key": "<key>" }`. For example a Button whose address is the post on its
- * platform: `"metadata":{"bindings":{"url":{"source":"flaghoist-log/entry","args":{"key":"remote_url"}}}}`.
+ * of the timeline entry in context, bound to `{ "key": "<key>" }`. For example a Button whose address is the post on
+ * its platform: `"metadata":{"bindings":{"url":{"source":"flaghoist-log/entry","args":{"key":"remote_url"}}}}`.
  *
- * The values are the ones the wall's blocks already show publicly; nothing private (account ids, connection details,
- * audience notes) is offered. The editor side is src/editor/bindings (field list and real values), built into
+ * The values are the ones the timeline's blocks already show publicly; nothing private (account ids, connection
+ * details, audience notes) is offered. The editor side is src/editor/bindings (field list and real values), built into
  * build/editor/ and loaded in the block editor here.
  *
  * @package Flaghoist\Log

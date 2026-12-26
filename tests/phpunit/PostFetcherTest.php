@@ -117,21 +117,21 @@ class PostFetcherTest extends Wall_TestCase {
 		$account      = $this->account(
 			array(
 				'network_id' => $network,
-				'handle'     => 'me.bsky.social',
+				'handle'     => 'me.example',
 			)
 		);
 		$this->routes = array(
-			Post_Fetcher::BLUESKY_API . '/xrpc/com.atproto.identity.resolveHandle?handle=me.bsky.social' => $this->response( $this->fixture( 'bluesky-resolve.json' ) ),
+			Post_Fetcher::BLUESKY_API . '/xrpc/com.atproto.identity.resolveHandle?handle=me.example' => $this->response( $this->fixture( 'bluesky-resolve.json' ) ),
 			Post_Fetcher::BLUESKY_API . '/xrpc/app.bsky.feed.getPosts?uris=' . rawurlencode( 'at://did:plc:abc123/app.bsky.feed.post/3kabc' ) => $this->response( $this->fixture( 'bluesky-post.json' ) ),
 		);
 
-		$item = Post_Fetcher::fetch( 'https://bsky.app/profile/me.bsky.social/post/3kabc', Accounts::get( $account ), Networks::get( $network ) );
+		$item = Post_Fetcher::fetch( 'https://bsky.app/profile/me.example/post/3kabc', Accounts::get( $account ), Networks::get( $network ) );
 
 		$this->assertIsArray( $item );
 		$this->assertSame( array(), $this->unexpected() );
 		$this->assertSame( 'post', $item['kind'] );
 		$this->assertSame( 'at://did:plc:abc123/app.bsky.feed.post/3kabc', $item['remote_post_id'] );
-		$this->assertSame( 'https://bsky.app/profile/me.bsky.social/post/3kabc', $item['remote_post_url'] );
+		$this->assertSame( 'https://bsky.app/profile/me.example/post/3kabc', $item['remote_post_url'] );
 		$this->assertSame( '2024-03-15T10:15:30Z', $item['published_gmt'] );
 		$this->assertSame( 'en', $item['language'] );
 		$this->assertSame( array( 'WordPress' ), $item['hashtags'] );
@@ -171,13 +171,13 @@ class PostFetcherTest extends Wall_TestCase {
 			Post_Fetcher::BLUESKY_API . '/xrpc/app.bsky.feed.getPosts' => $this->response( $this->fixture( 'bluesky-post.json' ) ),
 		);
 
-		$item = Post_Fetcher::fetch( 'https://bsky.app/profile/me.bsky.social/post/3kabc', null, Networks::get( $network ), true );
+		$item = Post_Fetcher::fetch( 'https://bsky.app/profile/me.example/post/3kabc', null, Networks::get( $network ), true );
 
 		$this->assertIsArray( $item );
 		$this->assertSame( 'repost', $item['kind'] );
 		$this->assertSame( '', $item['content_html'] );
-		$this->assertSame( 'https://bsky.app/profile/me.bsky.social/post/3kabc', $item['reference_url'] );
-		$this->assertSame( 'me.bsky.social', $item['quoted']['author_handle'] );
+		$this->assertSame( 'https://bsky.app/profile/me.example/post/3kabc', $item['reference_url'] );
+		$this->assertSame( 'me.example', $item['quoted']['author_handle'] );
 		$this->assertSame( '', $item['published_gmt'], 'When it was reposted is not in the original.' );
 	}
 
@@ -417,7 +417,7 @@ class PostFetcherTest extends Wall_TestCase {
 			'uri'    => 'at://did:plc:abc123/app.bsky.feed.post/3kown',
 			'author' => array(
 				'did'    => 'did:plc:abc123',
-				'handle' => 'me.bsky.social',
+				'handle' => 'me.example',
 			),
 			'record' => array(
 				'text'      => 'My quote',

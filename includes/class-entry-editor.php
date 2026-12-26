@@ -1,9 +1,9 @@
 <?php
 /**
- * A wall entry's details in the block editor's sidebar (src/admin/entry-editor/): where it was posted (account, kind,
- * language, address and id on the platform, previous post of a thread, counts), its link card and video, its pictures
- * and their alt text, the post it answers, quotes or reposts (and the copy kept of it), and its reaction. The text,
- * title, date and status are the editor's own; hashtags and languages have their own panels.
+ * A timeline entry's details in the block editor's sidebar (src/admin/entry-editor/): where it was posted (account,
+ * kind, language, address and id on the platform, previous post of a thread, counts), its link card and video, its
+ * pictures and their alt text, the post it answers, quotes or reposts (and the copy kept of it), and its reaction. The
+ * text, title, date and status are the editor's own; hashtags and languages have their own panels.
  *
  * Data: one REST field, FIELD, in the `edit` context only, for site administrators (`manage_options`): the account, the
  * platform id and the copy of other people's posts are not public REST data. A save is checked BEFORE anything is
@@ -67,7 +67,8 @@ final class Entry_Editor {
 	public static function applies( ?WP_Post $post ): bool {
 		$applies = $post instanceof WP_Post && Post_Type::NAME === $post->post_type && 'auto-draft' !== $post->post_status;
 		/**
-		 * Filters whether the wall's sidebar panels edit an entry (a publisher edits its unsent posts in its own screen).
+		 * Filters whether the timeline's sidebar panels edit an entry (a publisher edits its unsent posts in its own
+		 * screen).
 		 *
 		 * @param bool         $applies Whether they do.
 		 * @param WP_Post|null $post    The entry.
@@ -166,7 +167,7 @@ final class Entry_Editor {
 			'video_thumbnail_url' => (string) get_post_meta( $post_id, Entry::META_VIDEO_THUMBNAIL, true ),
 			'media_ids'           => $media,
 			'alts'                => (object) $alts,
-			// The wall's own fallback (Blocks::reference_url()): an importer may give only the copy's address.
+			// The timeline's own fallback (Blocks::reference_url()): an importer may give only the copy's address.
 			'reference_url'       => '' !== $reference ? $reference : $q( 'url' ),
 			'reaction'            => Reactions::get( $post_id ),
 			'reaction_target'     => Reactions::target( $post_id ),
@@ -248,7 +249,7 @@ final class Entry_Editor {
 			}
 		}
 
-		// The previous post of a thread: another wall entry that does not continue this one.
+		// The previous post of a thread: another timeline entry that does not continue this one.
 		$parent_id = (int) ( $in['parent_id'] ?? 0 );
 		if ( $parent_id > 0 && ( ! $post_id || (int) get_post_field( 'post_parent', $post_id ) !== $parent_id ) && ! self::valid_parent( $post_id, $parent_id ) ) {
 			$problems[] = __( 'That is not a valid previous post: it must be another log post that does not continue this one.', 'flaghoist-log' );
@@ -281,7 +282,7 @@ final class Entry_Editor {
 	}
 
 	/**
-	 * Whether an entry may continue another: a wall entry, not itself, and not one of its own followers.
+	 * Whether an entry may continue another: a timeline entry, not itself, and not one of its own followers.
 	 *
 	 * @param int $post_id   Entry (0 for a new one).
 	 * @param int $parent_id Wanted previous post.
@@ -652,7 +653,7 @@ final class Entry_Editor {
 	}
 
 	/**
-	 * Loads the panels in the block editor of a wall entry, for site administrators, with the choices they offer.
+	 * Loads the panels in the block editor of a timeline entry, for site administrators, with the choices they offer.
 	 *
 	 * @return void
 	 */

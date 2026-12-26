@@ -7,7 +7,7 @@ import { store as coreStore } from '@wordpress/core-data';
 import { Button, TextControl } from '@wordpress/components';
 import { __, sprintf } from '@wordpress/i18n';
 import { chevronDown, chevronUp } from '@wordpress/icons';
-// Provided by WordPress as wp-media-utils (installed with @wordpress/scripts' dependencies, not listed in package.json).
+// Provided by WordPress as wp-media-utils when the page runs, not bundled: package.json lists it for the build only.
 import { MediaUpload } from '@wordpress/media-utils';
 
 /**

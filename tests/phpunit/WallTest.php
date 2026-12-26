@@ -1,6 +1,6 @@
 <?php
 /**
- * The wall's query: which entries a wall view lists (hidden kinds, cross-post siblings, threads collapsed, the
+ * The timeline's query: which entries a timeline view lists (hidden kinds, cross-post siblings, threads collapsed, the
  * visitor's filters), the year counts, and the address word checks.
  *
  * @package Flaghoist\Log

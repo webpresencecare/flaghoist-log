@@ -45,7 +45,7 @@ class FoundationTest extends Wall_TestCase {
 	public function test_the_index_decides_when_two_saves_of_one_platform_id_overlap(): void {
 		$account = $this->account();
 		$first   = $this->entry( $account );
-		$remote  = 'https://example.social/objects/race';
+		$remote  = 'https://social.example/objects/race';
 		// Another request registers the same platform id for the first entry between the check and the insert.
 		$hook = static function () use ( $first, $remote ): void {
 			Remote_Ids::register( $first, 'fedi', $remote );
@@ -73,10 +73,10 @@ class FoundationTest extends Wall_TestCase {
 		$account = $this->account();
 		$id      = $this->entry( $account );
 		$remote  = (string) get_post_meta( $id, Entry::META_REMOTE_ID, true );
-		update_post_meta( $id, Entry::META_REMOTE_ID, 'https://example.social/objects/changed' );
+		update_post_meta( $id, Entry::META_REMOTE_ID, 'https://social.example/objects/changed' );
 		Remote_Ids::rebuild();
 		$this->assertSame( 0, Remote_Ids::find( 'fedi', $remote ) );
-		$this->assertSame( $id, Remote_Ids::find( 'fedi', 'https://example.social/objects/changed' ) );
+		$this->assertSame( $id, Remote_Ids::find( 'fedi', 'https://social.example/objects/changed' ) );
 	}
 
 	public function test_deleting_another_post_type_leaves_the_index_alone(): void {
@@ -85,7 +85,7 @@ class FoundationTest extends Wall_TestCase {
 		wp_delete_post( $page, true );
 		$this->assertSame( $id, Remote_Ids::find( 'fedi', (string) get_post_meta( $id, Entry::META_REMOTE_ID, true ) ) );
 		wp_delete_post( $id, true );
-		$this->assertSame( 0, Remote_Ids::find( 'fedi', 'https://example.social/objects/x' ) );
+		$this->assertSame( 0, Remote_Ids::find( 'fedi', 'https://social.example/objects/x' ) );
 	}
 
 	public function test_moving_an_account_moves_its_entries_and_counts(): void {

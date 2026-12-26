@@ -97,7 +97,7 @@ class MediaTest extends Wall_TestCase {
 		$this->entry(
 			$account,
 			array(
-				'reference_url' => 'https://example.social/@jane/1',
+				'reference_url' => 'https://social.example/@jane/1',
 				'quoted'        => array(
 					'author_name'  => 'Jane',
 					'content_html' => '<p>Hi</p>',

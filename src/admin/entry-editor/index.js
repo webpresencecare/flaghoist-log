@@ -1,5 +1,5 @@
 /**
- * A wall entry in the block editor: its details in four panels of the post sidebar (where it was posted; link card
+ * A timeline entry in the block editor: its details in four panels of the post sidebar (where it was posted; link card
  * and video; pictures; the post it answers, quotes or reposts). They edit one REST field, `flaghoist_log_entry` (edit
  * context, site administrators only); the server checks it before anything is saved and refuses the whole save with
  * the reasons when something is wrong (a platform id another entry holds, a thread that would loop…).

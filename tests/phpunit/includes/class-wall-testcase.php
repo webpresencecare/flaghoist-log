@@ -119,7 +119,7 @@ abstract class Wall_TestCase extends WP_UnitTestCase {
 			array_merge(
 				array(
 					'label'  => 'Me on the Fediverse',
-					'handle' => 'me@example.social',
+					'handle' => 'me@social.example',
 				),
 				$data
 			)
@@ -147,8 +147,8 @@ abstract class Wall_TestCase extends WP_UnitTestCase {
 					'origin'          => 'logged',
 					'content_html'    => '<!-- wp:paragraph --><p>Hello #WordPress number ' . self::$sequence . '</p><!-- /wp:paragraph -->',
 					'published_gmt'   => '2024-03-15T10:15:30Z',
-					'remote_post_id'  => 'https://example.social/objects/' . self::$sequence,
-					'remote_post_url' => 'https://example.social/@me/' . self::$sequence,
+					'remote_post_id'  => 'https://social.example/objects/' . self::$sequence,
+					'remote_post_url' => 'https://social.example/@me/' . self::$sequence,
 				),
 				$item
 			)

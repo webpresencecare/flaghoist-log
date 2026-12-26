@@ -1,11 +1,11 @@
 <?php
 /**
- * The wall's block templates (`register_block_template()`; the active theme's own files and the Site Editor's copies
- * win), the `flaghoist-log/wall-feed` pattern, and the scoping of a Query Loop that asks for it.
+ * The timeline's block templates (`register_block_template()`; the active theme's own files and the Site Editor's
+ * copies win), the `flaghoist-log/wall-feed` pattern, and the scoping of a Query Loop that asks for it.
  *
  * The markup is in templates/*.html. A plain .html file has no gettext, so its few words are tokens filled in here:
  * `{{NOTHING_HERE}}`, `{{PERMALINK}}`; `{{WALL_FEED}}` pulls in templates/parts/wall-feed.html (filters and feed), so
- * the wall, the archives and the pattern never drift apart.
+ * the timeline, the archives and the pattern never drift apart.
  *
  * @package Flaghoist\Log
  */
@@ -32,8 +32,8 @@ final class Wall_Templates {
 	public const PATTERN = 'flaghoist-log/wall-feed';
 
 	/**
-	 * Marker class for a Query Loop of wall entries that is NOT set to inherit the main query (a theme's own, say) and
-	 * wants the wall's one-entry-per-group scoping: it goes on the loop's Post Template block, the block core's
+	 * Marker class for a Query Loop of timeline entries that is NOT set to inherit the main query (a theme's own, say)
+	 * and wants the timeline's one-entry-per-group scoping: it goes on the loop's Post Template block, the block core's
 	 * `query_loop_block_query_vars` filter receives. The plugin's own templates inherit the main query, which Wall
 	 * scopes; a Query Loop without this class is never touched, so a theme keeps full control of its own query.
 	 */
@@ -67,7 +67,7 @@ final class Wall_Templates {
 	}
 
 	/**
-	 * Registers the templates: one entry, the wall, and one archive per public taxonomy (network, project, kind,
+	 * Registers the templates: one entry, the timeline, and one archive per public taxonomy (network, project, kind,
 	 * hashtag, language), which share one markup file.
 	 *
 	 * @return void
@@ -107,8 +107,8 @@ final class Wall_Templates {
 	}
 
 	/**
-	 * Registers the pattern: the filters and the feed, for the theme's Blog Home template (when the wall is the site's
-	 * main content) or any page.
+	 * Registers the pattern: the filters and the feed, for the theme's Blog Home template (when the timeline is the
+	 * site's main content) or any page.
 	 *
 	 * @return void
 	 */
@@ -158,8 +158,8 @@ final class Wall_Templates {
 	}
 
 	/**
-	 * Leaves the cross-post siblings out of a Query Loop of wall entries that carries DEFAULT_QUERY_CLASS. Never touches
-	 * any other Query Loop.
+	 * Leaves the cross-post siblings out of a Query Loop of timeline entries that carries DEFAULT_QUERY_CLASS. Never
+	 * touches any other Query Loop.
 	 *
 	 * @param array<string, mixed> $query Query variables the Query Loop is about to run.
 	 * @param WP_Block             $block The Post Template block (its context holds the Query Loop's settings).

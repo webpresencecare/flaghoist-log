@@ -1,7 +1,7 @@
 <?php
 /**
  * The duplicate-check index: one row per (network key, platform id), with a unique index, so a post is never put on
- * the wall twice, whichever way it arrives (Log a post, an import, a publisher) and even when two imports run at
+ * the timeline twice, whichever way it arrives (Log a post, an import, a publisher) and even when two imports run at
  * the same time. Derived from the entries' meta (`_flaghoist_log_network_key`, `_flaghoist_log_remote_id`); `wp
  * flaghoist-log reindex` rebuilds it.
  *
@@ -34,7 +34,7 @@ final class Remote_Ids {
 	}
 
 	/**
-	 * Before any post is deleted: wall entries only (other posts, or posts of a site without the table, are not
+	 * Before any post is deleted: timeline entries only (other posts, or posts of a site without the table, are not
 	 * touched).
 	 *
 	 * @param int           $post_id Post id.

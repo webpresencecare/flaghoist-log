@@ -1,6 +1,6 @@
 <?php
 /**
- * The wall's blocks (`flaghoist-log/<name>`): registered in one call from the manifest the build writes
+ * The timeline's blocks (`flaghoist-log/<name>`): registered in one call from the manifest the build writes
  * (build/blocks/blocks-manifest.php, `npm run build:blocks`), rendered here. Each block's render.php calls render().
  *
  * Their design comes from block supports (colour, typography, spacing, border) on the block's own wrapper, with
@@ -35,7 +35,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Registers and renders the wall's blocks.
+ * Registers and renders the timeline's blocks.
  *
  * @phpstan-type Parts array{tag: string, class: string, attrs: array<string, string>, inner: string, after?: string}
  */
@@ -176,7 +176,7 @@ final class Blocks {
 	 * The entry a block renders for: from its context (Query Loop, thread), else the current post.
 	 *
 	 * @param WP_Block|null $block Block instance.
-	 * @return int 0 when there is none, or it is not a wall entry.
+	 * @return int 0 when there is none, or it is not a timeline entry.
 	 */
 	private static function post_id( ?WP_Block $block ): int {
 		$post_id = null !== $block && isset( $block->context['postId'] ) ? (int) $block->context['postId'] : (int) get_the_ID();
@@ -283,7 +283,7 @@ final class Blocks {
 	/**
 	 * The text of an entry. A logged, imported or sent (Flaghoist Outbound) entry stores block markup with its mentions
 	 * already linked: it is rendered as blocks. Another plugin's entry (a publisher's) is plain text, unless that plugin
-	 * answers `flaghoist_log_entry_text_html`. Hashtags link to their wall archive.
+	 * answers `flaghoist_log_entry_text_html`. Hashtags link to their timeline archive.
 	 *
 	 * @param int $post_id Entry.
 	 * @return Parts|null
@@ -400,8 +400,8 @@ final class Blocks {
 	// Hashtags.
 
 	/**
-	 * Links every hashtag of some HTML to its wall archive (not to the platform). Only text is touched, never the inside
-	 * of a link or an attribute. Read with the HTML API; markup it cannot read is left as it is.
+	 * Links every hashtag of some HTML to its timeline archive (not to the platform). Only text is touched, never the
+	 * inside of a link or an attribute. Read with the HTML API; markup it cannot read is left as it is.
 	 *
 	 * @param string $html    HTML.
 	 * @param int    $post_id The entry the text is from (its hashtag terms are already in the cache), 0 for none.
@@ -526,7 +526,7 @@ final class Blocks {
 		) : '';
 
 		/**
-		 * Filters the icon shown before a network's name on the wall.
+		 * Filters the icon shown before a network's name on the timeline.
 		 *
 		 * @param string               $html    The picture chosen for the network, or ''.
 		 * @param array<string, mixed> $network The network (its `icon` field is a keyword).
@@ -649,7 +649,9 @@ final class Blocks {
 
 	/**
 	 * The one-line "Posted on {network} · {date, linked to the original} · Permalink · {project}" that a post-meta-line
-	 * block saved without inner blocks shows.
+	 * block saved without inner blocks shows. "Legacy" in this method's name and in the wrapper's class
+	 * (`flaghoist-log-meta-line-legacy`, a name sites' saved styles may use) means that form of the block: one line made
+	 * here, instead of a row of inner blocks.
 	 *
 	 * @param int $post_id Entry.
 	 * @return string
@@ -1268,8 +1270,8 @@ final class Blocks {
 	// Filters.
 
 	/**
-	 * Where the filters submit to and "Clear" goes back to: the wall's root, never a taxonomy archive (filtering inside
-	 * /network/bluesky/ by another network would always be empty).
+	 * Where the filters submit to and "Clear" goes back to: the timeline's root, never a taxonomy archive (filtering
+	 * inside /network/bluesky/ by another network would always be empty).
 	 *
 	 * @return string
 	 */

@@ -76,19 +76,21 @@ final class Cli {
 	 * @return void
 	 */
 	public function fix_alt( array $args, array $assoc_args ): void {
-		$dry     = isset( $assoc_args['dry-run'] );
-		$result  = Media_Alt::fix_all( $dry );
-		$count   = count( $result['attachments'] );
-		$message = $dry
+		$dry    = isset( $assoc_args['dry-run'] );
+		$result = Media_Alt::fix_all( $dry );
+		$count  = count( $result['attachments'] );
+		if ( $dry ) {
 			/* translators: 1: number of pictures, 2: number of log posts looked at. */
-			? _n( '%1$d picture would get alt text, across %2$d log posts.', '%1$d pictures would get alt text, across %2$d log posts.', $count, 'flaghoist-log' )
+			$message = _n( '%1$d picture would get alt text, across %2$d log posts.', '%1$d pictures would get alt text, across %2$d log posts.', $count, 'flaghoist-log' );
+		} else {
 			/* translators: 1: number of pictures, 2: number of log posts looked at. */
-			: _n( '%1$d picture got alt text, across %2$d log posts.', '%1$d pictures got alt text, across %2$d log posts.', $count, 'flaghoist-log' );
+			$message = _n( '%1$d picture got alt text, across %2$d log posts.', '%1$d pictures got alt text, across %2$d log posts.', $count, 'flaghoist-log' );
+		}
 		WP_CLI::success( sprintf( $message, $count, $result['posts'] ) );
 	}
 
 	/**
-	 * Attaches the pictures the wall or an importer copied to the log post that shows them, so they follow its
+	 * Attaches the pictures the timeline or an importer copied to the log post that shows them, so they follow its
 	 * visibility (a private log post's pictures are no longer listed to visitors). Pictures already attached keep their
 	 * parent; a picture several log posts show goes to the newest one.
 	 *
@@ -128,11 +130,13 @@ final class Cli {
 			/* translators: %d: number of pictures. */
 			WP_CLI::log( sprintf( _n( '%d copied picture stays attached to nothing: no log post shows it (visitors never get it from the media REST route).', '%d copied pictures stay attached to nothing: no log post shows them (visitors never get them from the media REST route).', $left, 'flaghoist-log' ), $left ) );
 		}
-		$message = $dry
+		if ( $dry ) {
 			/* translators: 1: number of pictures, 2: number of log posts looked at. */
-			? _n( '%1$d picture would be attached, across %2$d log posts.', '%1$d pictures would be attached, across %2$d log posts.', $count, 'flaghoist-log' )
+			$message = _n( '%1$d picture would be attached, across %2$d log posts.', '%1$d pictures would be attached, across %2$d log posts.', $count, 'flaghoist-log' );
+		} else {
 			/* translators: 1: number of pictures, 2: number of log posts looked at. */
-			: _n( '%1$d picture attached, across %2$d log posts.', '%1$d pictures attached, across %2$d log posts.', $count, 'flaghoist-log' );
+			$message = _n( '%1$d picture attached, across %2$d log posts.', '%1$d pictures attached, across %2$d log posts.', $count, 'flaghoist-log' );
+		}
 		WP_CLI::success( sprintf( $message, $count, $result['posts'] ) );
 	}
 }

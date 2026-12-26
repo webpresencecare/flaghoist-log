@@ -1,6 +1,6 @@
 <?php
 /**
- * The wall's block templates and pattern, registered under the plugin's names, and the Query Loop scoping.
+ * The timeline's block templates and pattern, registered under the plugin's names, and the Query Loop scoping.
  *
  * @package Flaghoist\Log
  */

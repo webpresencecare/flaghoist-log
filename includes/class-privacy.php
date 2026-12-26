@@ -1,6 +1,6 @@
 <?php
 /**
- * Privacy: the suggested text for the site's privacy policy (Settings, Privacy). The wall keeps no data about its
+ * Privacy: the suggested text for the site's privacy policy (Settings, Privacy). The timeline keeps no data about its
  * visitors: no cookies, no accounts, no forms.
  *
  * @package Flaghoist\Log

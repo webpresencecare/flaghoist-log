@@ -52,11 +52,11 @@ class IncomingTest extends Wall_TestCase {
 		return array_merge(
 			array(
 				'network_key'     => 'fedi',
-				'handle'          => 'me@example.social',
+				'handle'          => 'me@social.example',
 				'content_html'    => '<!-- wp:paragraph --><p>Sent from elsewhere #Outbound</p><!-- /wp:paragraph -->',
 				'published_gmt'   => '2026-11-01T09:30:00Z',
-				'remote_post_id'  => 'https://example.social/objects/incoming-1',
-				'remote_post_url' => 'https://example.social/@me/incoming-1',
+				'remote_post_id'  => 'https://social.example/objects/incoming-1',
+				'remote_post_url' => 'https://social.example/@me/incoming-1',
 				'group'           => 'outbound-writing.example-42',
 			),
 			$fields
@@ -102,7 +102,7 @@ class IncomingTest extends Wall_TestCase {
 			$this->assertSame( 403, $this->call( 'GET' )->get_status(), $role );
 			$this->assertSame( 403, $this->call( 'POST', $this->post() )->get_status(), $role );
 		}
-		$this->assertSame( 0, flaghoist_log_find_post_by_remote( 'fedi', 'https://example.social/objects/incoming-1' ), 'Nothing was written by a refused request.' );
+		$this->assertSame( 0, flaghoist_log_find_post_by_remote( 'fedi', 'https://social.example/objects/incoming-1' ), 'Nothing was written by a refused request.' );
 	}
 
 	public function test_an_author_may_send_with_their_own_pictures_only(): void {
@@ -146,7 +146,7 @@ class IncomingTest extends Wall_TestCase {
 			array(
 				array(
 					'network_key' => 'fedi',
-					'handle'      => 'me@example.social',
+					'handle'      => 'me@social.example',
 					'label'       => 'Me on the Fediverse',
 					'retired'     => false,
 				),
@@ -170,7 +170,7 @@ class IncomingTest extends Wall_TestCase {
 		);
 		wp_set_current_user( $this->user( 'administrator' ) );
 
-		$response = $this->call( 'POST', $this->post( array( 'handle' => '@ME@Example.Social' ) ) );
+		$response = $this->call( 'POST', $this->post( array( 'handle' => '@ME@Social.Example' ) ) );
 		$this->assertSame( 201, $response->get_status() );
 		$data = $response->get_data();
 		$this->assertFalse( $data['duplicate'] );
@@ -182,9 +182,9 @@ class IncomingTest extends Wall_TestCase {
 		$this->assertSame( 'outbound', Entry::origin( $id ) );
 		$this->assertTrue( Entry::is_archived( $id ) );
 		$this->assertSame( 'outbound-writing.example-42', get_post_meta( $id, Entry::META_GROUP, true ) );
-		$this->assertSame( 'https://example.social/@me/incoming-1', get_post_meta( $id, Entry::META_REMOTE_URL, true ) );
+		$this->assertSame( 'https://social.example/@me/incoming-1', get_post_meta( $id, Entry::META_REMOTE_URL, true ) );
 		$this->assertSame( '2026-11-01 09:30:00', get_post_field( 'post_date_gmt', $id ) );
-		$this->assertSame( $id, flaghoist_log_find_post_by_remote( 'fedi', 'https://example.social/objects/incoming-1' ) );
+		$this->assertSame( $id, flaghoist_log_find_post_by_remote( 'fedi', 'https://social.example/objects/incoming-1' ) );
 		$this->assertSame( 'Sent with Flaghoist Outbound', Entry::origin_label( 'outbound' ) );
 	}
 
@@ -192,12 +192,12 @@ class IncomingTest extends Wall_TestCase {
 		$retired = $this->account( array( 'label' => 'Old one' ) );
 		$this->assertTrue( Accounts::set_retired( $retired, true ) );
 		$in_use = $this->account( array( 'label' => 'New one' ) );
-		$found  = Incoming::find_account( 'fedi', 'me@example.social' );
+		$found  = Incoming::find_account( 'fedi', 'me@social.example' );
 		$this->assertIsArray( $found );
 		$this->assertSame( $in_use, $found['id'] );
 
 		$this->assertTrue( Accounts::set_retired( $in_use, true ) );
-		$this->assertIsArray( Incoming::find_account( 'fedi', 'me@example.social' ), 'A retired account still receives when it is the only one.' );
+		$this->assertIsArray( Incoming::find_account( 'fedi', 'me@social.example' ), 'A retired account still receives when it is the only one.' );
 	}
 
 	public function test_no_matching_account_is_a_422_naming_network_and_handle(): void {
@@ -229,7 +229,7 @@ class IncomingTest extends Wall_TestCase {
 		$this->account(
 			array(
 				'label'  => 'My other site',
-				'handle' => 'other@example.social',
+				'handle' => 'other@social.example',
 			)
 		);
 		wp_set_current_user( $this->user( 'administrator' ) );
@@ -240,7 +240,7 @@ class IncomingTest extends Wall_TestCase {
 			'POST',
 			$this->post(
 				array(
-					'handle'         => 'other@example.social',
+					'handle'         => 'other@social.example',
 					'remote_post_id' => '1234',
 				)
 			)
@@ -337,7 +337,7 @@ class IncomingTest extends Wall_TestCase {
 		$refused = $this->call( 'POST', $this->post( array( 'media_ids' => array( $locked ) ) ) );
 		remove_filter( 'map_meta_cap', $deny, 10 );
 		$this->assertSame( 400, $refused->get_status() );
-		$this->assertSame( 0, flaghoist_log_find_post_by_remote( 'fedi', 'https://example.social/objects/incoming-1' ), 'Nothing was written.' );
+		$this->assertSame( 0, flaghoist_log_find_post_by_remote( 'fedi', 'https://social.example/objects/incoming-1' ), 'Nothing was written.' );
 
 		$first  = $this->picture( 'flaghoist-first.jpg' );
 		$second = $this->picture( 'flaghoist-second.jpg' );
@@ -380,7 +380,7 @@ class IncomingTest extends Wall_TestCase {
 			'POST',
 			$this->post(
 				array(
-					'remote_post_id' => 'https://example.social/objects/incoming-2',
+					'remote_post_id' => 'https://social.example/objects/incoming-2',
 					'status'         => 'draft',
 				)
 			)

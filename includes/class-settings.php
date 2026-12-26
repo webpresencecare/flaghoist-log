@@ -2,10 +2,11 @@
 /**
  * Settings.
  *
- * Each site where the wall runs has its own (option OPTION): where the wall lives, the archives' address words, the
- * kinds left out of the unfiltered feed, whether log posts have RSS feeds, and whether uninstalling deletes this site's
- * wall. Activated for the whole
- * network, the network also has one setting (NETWORK_OPTION): whether uninstalling deletes the wall on every site.
+ * Each site where the timeline runs has its own (option OPTION): where the timeline lives (the keys `wall_slug` and
+ * `wall_location`: the timeline is `wall` in the code), the archives' address words, the kinds left out of the
+ * unfiltered feed, whether log posts have RSS feeds, and whether uninstalling deletes this site's timeline. Activated
+ * for the whole network, the network also has one setting (NETWORK_OPTION): whether uninstalling deletes the timeline
+ * on every site.
  *
  * @package Flaghoist\Log
  */
@@ -33,7 +34,7 @@ final class Settings {
 	/** The network's option (activated for the whole network only). */
 	public const NETWORK_OPTION = 'flaghoist_log_network';
 
-	/** Where the wall lives: its own address (`section`), or the site's main content (`main`). */
+	/** Where the timeline lives: its own address (`section`), or the site's main content (`main`). */
 	public const LOCATIONS = array( 'section', 'main' );
 
 	/**
@@ -169,7 +170,7 @@ final class Settings {
 	}
 
 	/**
-	 * Where the wall lives: `section` or `main`.
+	 * Where the timeline lives: `section` or `main`.
 	 *
 	 * @return string
 	 */

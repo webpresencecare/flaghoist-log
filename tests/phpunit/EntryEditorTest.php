@@ -275,18 +275,18 @@ class EntryEditorTest extends Wall_TestCase {
 		Quoted::write(
 			$entry,
 			array(
-				'url'          => 'https://example.social/@jane/1',
+				'url'          => 'https://social.example/@jane/1',
 				'author_name'  => 'Jane Doe',
 				'content_html' => '<!-- wp:paragraph --><p>Original.</p><!-- /wp:paragraph -->',
 			)
 		);
 		delete_post_meta( $entry, Entry::META_REFERENCE_URL );
 		$field = $this->field( $entry );
-		$this->assertSame( 'https://example.social/@jane/1', $field['reference_url'] );
+		$this->assertSame( 'https://social.example/@jane/1', $field['reference_url'] );
 
 		$field['language'] = 'de';
 		$this->assertSame( 200, $this->save( $entry, array( Entry_Editor::FIELD => $field ) )->get_status() );
-		$this->assertSame( 'https://example.social/@jane/1', Quoted::read( $entry )['url'], 'An unrelated change keeps the address.' );
+		$this->assertSame( 'https://social.example/@jane/1', Quoted::read( $entry )['url'], 'An unrelated change keeps the address.' );
 	}
 
 	public function test_custom_fields_box_and_applies_filter(): void {

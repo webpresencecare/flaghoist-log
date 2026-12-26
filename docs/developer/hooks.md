@@ -1,5 +1,7 @@
 # Hooks
 
+**Names in the code.** Two things have one name on the screens and another in the code, because the code's names are stored on sites and used by other plugins, so they stay. The **timeline** is `wall` in the code: the setting keys `wall_slug` and `wall_location`, the blocks `flaghoist-log/wall-filters`, `wall-filter` and `wall-year-index`, the pattern `flaghoist-log/wall-feed`, the filters `flaghoist_log_scope_wall_query` and `flaghoist_log_wall_per_page`. A **project** is a `workspace` in the code: the taxonomy `flaghoist_log_workspace`, the `workspace_id` of an account, the filter `flaghoist_log_workspace_other_uses`. The REST routes say `projects`.
+
 ## Actions
 
 | Action | Arguments | When |

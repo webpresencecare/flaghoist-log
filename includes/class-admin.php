@@ -1,15 +1,15 @@
 <?php
 /**
- * The wall's admin.
+ * The timeline's admin.
  *
  * - The Flaghoist menu (MENU), shared with the other Flaghoist plugins (each creates it when it is missing): All log
  *   posts (core's posts list, whose "Log a post" button opens the Log a post screen: an entry made in the editor would
  *   have no account, network or origin), then Log settings, one page with tabs: Accounts, Networks, Projects (the
  *   registry), Hashtags and Languages (core's term screens, with the same tabs), Timeline (settings). The screens are React
  *   (src/admin/), reading and saving through Rest.
- * - Network Admin, Settings, Flaghoist Log, when the plugin is activated for the whole network: delete the wall on
+ * - Network Admin, Settings, Flaghoist Log, when the plugin is activated for the whole network: delete the timeline on
  *   every site on uninstall.
- * - Core's posts list of the wall, extended with its hooks: columns (network, kind, hashtags, origin, audience),
+ * - Core's posts list of the timeline, extended with its hooks: columns (network, kind, hashtags, origin, audience),
  *   filters (year instead of the long month list, network, kind, audience) and the private entries review (bulk
  *   actions "Make public" and "Keep private (reviewed)", Audience).
  *
@@ -423,7 +423,7 @@ final class Admin {
 	}
 
 	/**
-	 * Core's "Add New" address of the wall opens Log a post (or the list, for someone who cannot log posts).
+	 * Core's "Add New" address of the timeline opens Log a post (or the list, for someone who cannot log posts).
 	 *
 	 * @return void
 	 */
@@ -577,7 +577,7 @@ final class Admin {
 	// The posts list.
 
 	/**
-	 * Whether the current screen is the wall's posts list.
+	 * Whether the current screen is the timeline's posts list.
 	 *
 	 * @return bool
 	 */
@@ -650,7 +650,7 @@ final class Admin {
 	}
 
 	/**
-	 * The month list is replaced by a year list on the wall.
+	 * The month list is replaced by a year list on the timeline.
 	 *
 	 * @param bool   $disable   Whether to hide it.
 	 * @param string $post_type Post type.

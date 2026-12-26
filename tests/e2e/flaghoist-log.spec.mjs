@@ -197,7 +197,7 @@ test( 'networks and accounts: add a network, a project and an account, edit the 
 	const form = page.getByRole( 'dialog' );
 	await form.getByLabel( /^Network/ ).selectOption( { label: NETWORK } );
 	await form.getByLabel( /^Account/ ).fill( ACCOUNT );
-	await form.getByLabel( /^Handle/ ).fill( `e2e${ STAMP }@example.social` );
+	await form.getByLabel( /^Handle/ ).fill( `e2e${ STAMP }@social.example` );
 	await form.getByLabel( /^Project/ ).selectOption( { label: PROJECT } );
 	await form.getByRole( 'button', { name: 'Add account' } ).click();
 	await notice( page, `Account “${ ACCOUNT }” added.` );
@@ -352,7 +352,7 @@ test( 'log existing post by hand', async ( { page } ) => {
 		page.getByRole( 'heading', { level: 1, name: 'Log a post' } )
 	).toBeVisible();
 	await page.getByLabel( /^Posted from/ ).selectOption( {
-		label: `${ PROJECT }: ${ NETWORK }: ${ ACCOUNT_EDITED } (@e2e${ STAMP }@example.social)`,
+		label: `${ PROJECT }: ${ NETWORK }: ${ ACCOUNT_EDITED } (@e2e${ STAMP }@social.example)`,
 	} );
 	await expectAccessible( page );
 	await page.getByRole( 'button', { name: 'Fill it in by hand' } ).click();
@@ -403,7 +403,7 @@ test( 'the entry’s sidebar saves where it was posted', async ( { page } ) => {
 	await expect(
 		page.getByRole( 'combobox', { name: 'Account' } )
 	).toHaveValue( String( terms( 'flaghoist_log_account' )[ 0 ] ) );
-	const url = `https://example.social/@e2e/${ STAMP }`;
+	const url = `https://social.example/@e2e/${ STAMP }`;
 	await address.fill( url );
 	await page
 		.locator( '.editor-header' )

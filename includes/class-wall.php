@@ -1,7 +1,8 @@
 <?php
 /**
- * The wall on the site: which requests are "the wall" (its own section, or the site's main content: Settings), the one
- * hook that applies the wall's rules to the main query of those requests, and the year counts kept fresh.
+ * The timeline (`wall` in the code) on the site: which requests are the timeline (its own section, or the site's main
+ * content: Log settings, Timeline), the one hook that applies the timeline's rules to the main query of those requests,
+ * and the year counts kept fresh.
  *
  * The rules themselves (filters, hidden kinds, cross-post siblings, threads) are in Wall_Query; this class only decides
  * when they apply. It also checks the address words the settings screen offers (reserved words, clashes).
@@ -21,14 +22,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Wall views and the main-query hook.
+ * Timeline views and the main-query hook.
  */
 final class Wall {
 
-	/** The wall has its own address (`/wall/`); the site's other content is untouched. */
+	/** The timeline has its own address (`/timeline/` unless changed); the site's other content is untouched. */
 	public const LOCATION_SECTION = 'section';
 
-	/** The wall is the site's main content: home page, core date archives and search. */
+	/** The timeline is the site's main content: home page, core date archives and search. */
 	public const LOCATION_MAIN = 'main';
 
 	/** Default number of entries per page (filter `flaghoist_log_wall_per_page`). */
@@ -49,7 +50,7 @@ final class Wall {
 	}
 
 	/**
-	 * Whether the wall is the site's main content.
+	 * Whether the timeline is the site's main content.
 	 *
 	 * @return bool
 	 */
@@ -70,8 +71,8 @@ final class Wall {
 	}
 
 	/**
-	 * Checks a set of address words (the wall's and the five archives'), keyed by a label for the messages: each must
-	 * be given, not reserved, and different from the others.
+	 * Checks a set of address words (the timeline's and the five archives'), keyed by a label for the messages: each
+	 * must be given, not reserved, and different from the others.
 	 *
 	 * @param array<string, string> $bases Label → word.
 	 * @return list<string> Error messages, empty when all is well.
@@ -110,10 +111,10 @@ final class Wall {
 		return $page instanceof WP_Post && 'publish' === $page->post_status ? $page : null;
 	}
 
-	// Which requests are the wall.
+	// Which requests are the timeline.
 
 	/**
-	 * The public taxonomies whose archives are wall views.
+	 * The public taxonomies whose archives are timeline views.
 	 *
 	 * @return list<string>
 	 */
@@ -122,11 +123,11 @@ final class Wall {
 	}
 
 	/**
-	 * What kind of wall view a query is.
+	 * What kind of timeline view a query is.
 	 *
 	 * @param WP_Query $query The query.
-	 * @return string `archive` (the wall's own archive), `taxonomy`, or, only when the wall is the site's main
-	 *                content, `home`, `date`, `search`; '' when it is not a wall view.
+	 * @return string `archive` (the timeline's own archive), `taxonomy`, or, only when the timeline is the site's main
+	 *                content, `home`, `date`, `search`; '' when it is not a timeline view.
 	 */
 	public static function view_of( WP_Query $query ): string {
 		if ( $query->is_post_type_archive( Post_Type::NAME ) ) {
@@ -150,7 +151,7 @@ final class Wall {
 	}
 
 	/**
-	 * `pre_get_posts`: applies the wall's rules to the main query of wall views, and only there.
+	 * `pre_get_posts`: applies the timeline's rules to the main query of timeline views, and only there.
 	 *
 	 * @param WP_Query $query The query about to run.
 	 * @return void
@@ -165,7 +166,7 @@ final class Wall {
 		}
 
 		/**
-		 * Filters whether the wall's rules (filters, hidden kinds, cross-post siblings left out, threads collapsed)
+		 * Filters whether the timeline's rules (filters, hidden kinds, cross-post siblings left out, threads collapsed)
 		 * apply to this main query. A theme or plugin that builds its own query returns false.
 		 *
 		 * @param bool     $apply Whether to apply them. Default true.
@@ -179,7 +180,7 @@ final class Wall {
 		$params = Wall_Query::params_from_request( wp_unslash( $_GET ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- public, read-only filter form (GET); every value is cleaned to a slug or a number.
 
 		/**
-		 * Filters the number of entries per page of the wall.
+		 * Filters the number of entries per page of the timeline.
 		 *
 		 * @param int $per_page Entries per page. Default 20.
 		 */

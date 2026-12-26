@@ -16,7 +16,7 @@ import './editor.scss';
 export { entryId };
 
 /**
- * The wall entry of a block's context: undefined while loading, null when
+ * The timeline entry of a block's context: undefined while loading, null when
  * there is none (a template, another post type).
  *
  * @param {Object} context Block context.

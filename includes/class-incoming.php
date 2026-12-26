@@ -1,13 +1,13 @@
 <?php
 /**
- * The incoming route: another site's Flaghoist Outbound puts what it sent onto this wall.
+ * The incoming route: another site's Flaghoist Outbound puts what it sent onto this timeline.
  *
  * - `GET /flaghoist-log/v1/incoming`: `{ api, version, accounts: [ { network_key, handle, label, retired } ] }`, for
  *   the sender's Test (the password works, these accounts can receive).
  * - `POST /flaghoist-log/v1/incoming`: one sent post. The receiving account is found by network key and handle (the
  *   sender's account ids mean nothing here); the entry is written by the archive API with origin `outbound`. A post
- *   already on the wall (same network and platform id) answers 200 with its id and `duplicate: true`, so a sender can
- *   retry safely; a new one answers 201.
+ *   already on the timeline (same network and platform id) answers 200 with its id and `duplicate: true`, so a sender
+ *   can retry safely; a new one answers 201.
  *
  * For users who may publish posts and upload files on this site (an Author or above): the sender signs in with an
  * application password of such a user (core authenticates it), never an administrator's. Pictures are uploaded first through core's media
@@ -141,8 +141,8 @@ final class Incoming {
 	}
 
 	/**
-	 * Who may use the route: users who may publish wall posts and upload files on this site (an Author or above). An
-	 * application password cannot be limited to one route, so a sender never needs an administrator's.
+	 * Who may use the route: users who may publish log posts and upload files on this site (an Author or above).
+	 * An application password cannot be limited to one route, so a sender never needs an administrator's.
 	 *
 	 * @return bool
 	 */
@@ -270,9 +270,9 @@ final class Incoming {
 	}
 
 	/**
-	 * Marks the pictures uploaded for a new entry as copied by the wall (`import`), so deleting the entry for good, or
-	 * the wall on uninstall, takes them along (Media_Cleanup still keeps one used elsewhere). Only pictures with no mark,
-	 * no parent and uploaded by this user: never one chosen from the Media Library for something else.
+	 * Marks the pictures uploaded for a new entry as copied by the timeline (`import`), so deleting the entry for good,
+	 * or the timeline on uninstall, takes them along (Media_Cleanup still keeps one used elsewhere). Only pictures with
+	 * no mark, no parent and uploaded by this user: never one chosen from the Media Library for something else.
 	 *
 	 * @param int[] $pictures Attachment ids.
 	 * @return void

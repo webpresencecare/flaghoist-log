@@ -55,7 +55,7 @@ final class Feeds {
 	}
 
 	/**
-	 * Whether a query lists log posts in a feed, or would if it were one: a wall view (the timeline, its archives,
+	 * Whether a query lists log posts in a feed, or would if it were one: a timeline view (the timeline, its archives,
 	 * and in main mode the home page, dates and search), a log post's own page, or a query asking for log posts.
 	 *
 	 * @param WP_Query $query The query.
@@ -71,8 +71,8 @@ final class Feeds {
 	}
 
 	/**
-	 * `pre_get_posts`: the site's search feed (not a wall view) lists every searchable post type, log posts included;
-	 * while their feeds are off it lists the others only.
+	 * `pre_get_posts`: the site's search feed (not a timeline view) lists every searchable post type, log posts
+	 * included; while their feeds are off it lists the others only.
 	 *
 	 * @param WP_Query $query The query about to run.
 	 * @return void

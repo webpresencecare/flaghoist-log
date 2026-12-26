@@ -1,10 +1,10 @@
 /**
- * The wall entries the editor shows, from GET /flaghoist-log/v1/block-preview
+ * The timeline entries the editor shows, from GET /flaghoist-log/v1/block-preview
  * (includes/class-block-preview.php).
  *
  * Every block of every entry in a Query Loop asks `getEntry( id )`; the ids
  * asked for in the same moment go out as ONE request (up to 50 ids), and each
- * answer is kept for the session. `null` = not a wall entry (or not readable).
+ * answer is kept for the session. `null` = not a timeline entry (or not readable).
  * `getYearIndex()` answers the year index's parts.
  *
  * Each block's script and the bindings script bundle this module: the first

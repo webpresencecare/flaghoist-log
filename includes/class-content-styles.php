@@ -1,6 +1,8 @@
 <?php
 /**
- * Content styles: what kind of text a network takes (short text, long form with a title, video by address). A registry, so code asks what a style needs instead of testing its name.
+ * Content styles: what kind of text a network takes (short text, long form with a title, video by address). A registry,
+ * so code asks what a style needs instead of testing its name. Another plugin adds styles with the
+ * `flaghoist_log_content_styles` filter.
  *
  * @package Flaghoist\Log
  */
@@ -19,22 +21,25 @@ if ( ! defined( 'ABSPATH' ) ) {
 final class Content_Styles {
 
 	/**
-	 * The style used when a network row holds a key the registry doesn't know (for
-	 * example a style an addon registered and was later deactivated).
+	 * The style used when a network holds a key the registry doesn't know (for example a style that another plugin
+	 * registered, after that plugin was deactivated).
 	 */
 	public const FALLBACK = 'short_text';
 
 	/**
-	 * Built-in entries. Every key is optional except `label`; defaults() fills the rest.
+	 * Built-in entries. Every key is optional except `label`; normalize_entry() fills the rest.
 	 *
+	 * This plugin reads five of them:
 	 * - label:       shown in the Networks form.
 	 * - description: help text shown next to the label in the Networks form.
-	 * - char_limit:  whether a character counter/limit applies to the variant text.
-	 * - title:       'excerpt' (title derived from the text, no title field) or 'field'
-	 *                (the composer shows a Title field; blank falls back to the excerpt).
-	 * - text:        'required', 'optional' or 'none': the variant text/description.
-	 * - video_url:   whether the composer shows a video URL field (required when shown).
-	 * - kind:        the kind term entries of this style get.
+	 * - title:       'excerpt' (an entry's title is the start of its text) or 'field' (an entry's own title is used when
+	 *                it has one; without one, the start of its text).
+	 * - video_url:   whether an entry of this style is a video: its video address is required.
+	 * - kind:        the kind term entries of this style get when none is given.
+	 *
+	 * The two others are kept for a plugin that composes posts; nothing here reads them:
+	 * - char_limit:  whether a character limit applies to the text.
+	 * - text:        'required', 'optional' or 'none': whether a post needs a text.
 	 *
 	 * @return array<string, array<string, mixed>>
 	 */
@@ -95,9 +100,9 @@ final class Content_Styles {
 	}
 
 	/**
-	 * Every registered style, keyed by style key, after the `flaghoist_log_content_styles`
-	 * filter. Entries a filter returns malformed (a non-string key, a non-array entry) are
-	 * dropped rather than trusted.
+	 * Every registered style, keyed by style key, after the `flaghoist_log_content_styles` filter (a plugin that composes
+	 * posts can register styles of its own there). Entries a filter returns malformed (a non-string key, a non-array
+	 * entry) are dropped rather than trusted.
 	 *
 	 * @return array<string, array<string, mixed>>
 	 */
@@ -133,8 +138,8 @@ final class Content_Styles {
 	}
 
 	/**
-	 * Returns a registered style's entry, falling back to the default style for an unknown
-	 * key so a variant of a deactivated addon's style still renders and validates.
+	 * Returns a registered style's entry, falling back to the default style for an unknown key, so an entry whose
+	 * network has a style of a plugin that is no longer active still renders and validates.
 	 *
 	 * @param string $key Style key.
 	 * @return array<string, mixed>
@@ -145,7 +150,7 @@ final class Content_Styles {
 	}
 
 	/**
-	 * The entry for a network row's content style.
+	 * The entry for a network's content style.
 	 *
 	 * @param array<string, mixed>|null $network Network.
 	 * @return array<string, mixed>
@@ -155,8 +160,7 @@ final class Content_Styles {
 	}
 
 	/**
-	 * Validates a submitted style key: a registered key is kept, anything else becomes
-	 * the fallback.
+	 * Validates a submitted style key: a registered key is kept, anything else becomes the fallback.
 	 *
 	 * @param mixed $key Submitted key.
 	 * @return string

@@ -37,7 +37,7 @@ final class Reactions {
 
 	/**
 	 * The reactions, slug => { label, emoji, line }, after the `flaghoist_log_reactions` filter. `line` is the
-	 * wall's sentence, with %s for "a post by {author}" (or "a post on {host}").
+	 * timeline's sentence, with %s for "a post by {author}" (or "a post on {host}").
 	 *
 	 * @return array<string, array{label: string, emoji: string, line: string}>
 	 */
