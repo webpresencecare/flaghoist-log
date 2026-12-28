@@ -53,7 +53,7 @@ final class Incoming {
 			'required'  => $required,
 		);
 		register_rest_route(
-			Rest::NAMESPACE,
+			Rest::REST_NAMESPACE,
 			'/incoming',
 			array(
 				array(

@@ -38,7 +38,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 final class Rest {
 
 	/** Namespace. */
-	public const NAMESPACE = 'flaghoist-log/v1';
+	public const REST_NAMESPACE = 'flaghoist-log/v1';
 
 	/**
 	 * Hooks.
@@ -71,7 +71,7 @@ final class Rest {
 		) as $base => $callbacks ) {
 			$schema = (array) call_user_func( array( __CLASS__, $callbacks[0] ) );
 			register_rest_route(
-				self::NAMESPACE,
+				self::REST_NAMESPACE,
 				'/' . $base,
 				array(
 					array(
@@ -89,7 +89,7 @@ final class Rest {
 				)
 			);
 			register_rest_route(
-				self::NAMESPACE,
+				self::REST_NAMESPACE,
 				'/' . $base . '/(?P<id>\d+)',
 				array(
 					array(
@@ -110,7 +110,7 @@ final class Rest {
 		}//end foreach
 
 		register_rest_route(
-			self::NAMESPACE,
+			self::REST_NAMESPACE,
 			'/accounts/(?P<id>\d+)/retired',
 			array(
 				'methods'             => WP_REST_Server::CREATABLE,
@@ -135,7 +135,7 @@ final class Rest {
 			);
 		}
 		register_rest_route(
-			self::NAMESPACE,
+			self::REST_NAMESPACE,
 			'/accounts/(?P<id>\d+)/connection',
 			array(
 				array(
@@ -155,7 +155,7 @@ final class Rest {
 
 		$settings = self::settings_schema();
 		register_rest_route(
-			self::NAMESPACE,
+			self::REST_NAMESPACE,
 			'/settings',
 			array(
 				array(
@@ -173,7 +173,7 @@ final class Rest {
 			)
 		);
 		register_rest_route(
-			self::NAMESPACE,
+			self::REST_NAMESPACE,
 			'/network-settings',
 			array(
 				array(
@@ -191,7 +191,7 @@ final class Rest {
 		);
 
 		register_rest_route(
-			self::NAMESPACE,
+			self::REST_NAMESPACE,
 			'/log/read',
 			array(
 				'methods'             => WP_REST_Server::CREATABLE,
@@ -218,7 +218,7 @@ final class Rest {
 			)
 		);
 		register_rest_route(
-			self::NAMESPACE,
+			self::REST_NAMESPACE,
 			'/log/save',
 			array(
 				'methods'             => WP_REST_Server::CREATABLE,
@@ -228,7 +228,7 @@ final class Rest {
 			)
 		);
 		register_rest_route(
-			self::NAMESPACE,
+			self::REST_NAMESPACE,
 			'/link-card',
 			array(
 				'methods'             => WP_REST_Server::CREATABLE,
