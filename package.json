@@ -1,6 +1,6 @@
 {
   "name": "flaghoist-log",
-  "version": "0.3.8",
+  "version": "0.3.9",
   "private": true,
   "description": "Flaghoist Log: the timeline blocks, the editor parts and the admin screens.",
   "license": "GPL-2.0-or-later",

@@ -3,7 +3,7 @@
  * Plugin Name:       Flaghoist Log - Social Archive
  * Plugin URI:        https://www.webpresencecare.com/plugins
  * Description:       A timeline on your own site for everything you post on social networks: log or import your posts and show them with filters, blocks and templates.
- * Version:           0.3.8
+ * Version:           0.3.9
  * Requires at least: 7.2
  * Requires PHP:      8.4
  * Author:            Patricia BT
@@ -25,7 +25,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'FLAGHOIST_LOG_VERSION', '0.3.8' );
+define( 'FLAGHOIST_LOG_VERSION', '0.3.9' );
 define( 'FLAGHOIST_LOG_FILE', __FILE__ );
 define( 'FLAGHOIST_LOG_DIR', __DIR__ );
 

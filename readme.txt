@@ -4,7 +4,7 @@ Tags: social media, archive, mastodon, bluesky, block
 Requires at least: 7.2
 Tested up to: 7.2
 Requires PHP: 8.4
-Stable tag: 0.3.8
+Stable tag: 0.3.9
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -41,6 +41,9 @@ The timeline shows what you posted publicly. Copies of posts you quoted or answe
 Deleting the plugin always deletes the accounts' saved connection details (tokens and app passwords), on every site. It keeps the timeline unless "Delete this site’s timeline when the plugin is deleted" is on in its settings (activated for the whole network, the network's setting covers every site). Then it removes the entries, the pictures it copied, its terms, table and settings; your own posts, pages and uploads are never touched. If you install the plugin again later, the accounts are still there and ask for their connection details again.
 
 == Changelog ==
+
+= 0.3.9 =
+* Ready for PHP 8.6: an internal constant has a new name, because PHP 8.6 reports the old one as deprecated. No change in behavior.
 
 = 0.3.8 =
 * Translations: texts that were one entry with two meanings are now separate entries for translators, and every hint for translators describes its own text. No change in behavior.
